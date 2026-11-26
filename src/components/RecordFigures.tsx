@@ -1,25 +1,28 @@
-import { PUBLICATIONS, JOURNAL_ARTICLES } from "../data/publications";
+import {
+  JOURNAL_ARTICLES,
+  BOOK_CHAPTERS,
+  TOTAL_PEER_REVIEWED_ARTICLES,
+} from "../data/publications";
 
-const TOTAL = PUBLICATIONS.length;
-const ARTICLES = JOURNAL_ARTICLES.length;
-const VENUES = new Set(JOURNAL_ARTICLES.map((p) => p.venue)).size;
+const ARTICLES_2026 = JOURNAL_ARTICLES.length;
+const CHAPTERS_2026 = BOOK_CHAPTERS.length;
 const LEVEL_2 = JOURNAL_ARTICLES.filter((p) => p.level === "2").length;
 
 const FIGURES = [
   {
-    label: "Publications (2026)",
-    value: TOTAL,
-    note: "in the record",
+    label: "Journal articles (2026)",
+    value: ARTICLES_2026,
+    note: "peer-reviewed in NVA",
   },
   {
-    label: "Peer-reviewed articles",
-    value: ARTICLES,
-    note: "published or accepted",
+    label: "Book chapters (2026)",
+    value: CHAPTERS_2026,
+    note: "peer-reviewed · Routledge",
   },
   {
-    label: "Journals",
-    value: VENUES,
-    note: "distinct venues",
+    label: "All articles (1999–2026)",
+    value: TOTAL_PEER_REVIEWED_ARTICLES,
+    note: "empirical & theoretical",
   },
   {
     label: "Level 2 channels",

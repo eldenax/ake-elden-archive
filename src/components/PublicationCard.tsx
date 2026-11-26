@@ -41,6 +41,10 @@ export function PublicationCard({ p }: { p: Publication }) {
         </span>
       </div>
 
+      {p.authors && (
+        <p className="mt-2 text-sm text-muted-foreground">{p.authors}</p>
+      )}
+
       <p className="mt-4 text-base leading-relaxed text-foreground/85">
         {p.contribution}
       </p>
@@ -81,7 +85,11 @@ export function PublicationCard({ p }: { p: Publication }) {
                 rel="noopener noreferrer"
                 className="underline decoration-dotted underline-offset-4 hover:text-foreground"
               >
-                {p.doi ? "DOI" : "Publisher"}
+                {p.doi
+                  ? "DOI"
+                  : p.href?.includes("nva.sikt.no")
+                    ? "NVA record"
+                    : "Publisher"}
               </a>
             </>
           ) : null}

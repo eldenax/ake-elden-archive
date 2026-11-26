@@ -1,5 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { PUBLICATIONS } from "../data/publications";
+import {
+  PUBLICATIONS,
+  BOOK_CHAPTERS,
+  EARLIER_ARTICLES,
+  TOTAL_PEER_REVIEWED_ARTICLES,
+} from "../data/publications";
 import { RecordFigures } from "../components/RecordFigures";
 import { LatestArticle } from "../components/LatestArticle";
 
@@ -140,6 +145,8 @@ export const Route = createFileRoute("/academic-profile")({
 const LEVEL_2 = PUBLICATIONS.filter((p) => p.level === "2").length;
 const TOTAL = PUBLICATIONS.length;
 const ARTICLES = PUBLICATIONS.length;
+const CHAPTERS = BOOK_CHAPTERS.length;
+const EARLIER = EARLIER_ARTICLES.length;
 
 const SIGNATURE_CORPUS = [
   {
@@ -196,7 +203,7 @@ function AcademicProfilePage() {
             Academic profile
           </p>
           <h1 className="mt-3 font-display text-4xl leading-[1.1] text-foreground md:text-5xl">
-            Åke Elden, PhD
+            Åke Elden, PhD (Dr.psychol.)
           </h1>
           <p className="mt-4 font-display text-lg italic leading-snug text-foreground/85">
             Philosopher of technology, social epistemology, and{" "}
@@ -255,8 +262,10 @@ function AcademicProfilePage() {
             <div>
               <dt className="text-sm font-medium text-foreground">Doctorate</dt>
               <dd className="mt-1 text-foreground/85">
-                PhD in psychology (psychophysiology), with subsequent research
-                concentrated in philosophy of technology and theology.
+                Dr.psychol. / PhD in psychology (psychophysiology), with
+                empirical research in psychology, clinical and health sciences,
+                and education alongside the current programme in philosophy of
+                technology, social epistemology, and theological-anthropology.
               </dd>
             </div>
             <div>
@@ -452,17 +461,22 @@ function AcademicProfilePage() {
                 Publications (2026)
               </dt>
               <dd className="mt-2 font-display text-3xl text-foreground">
-                {TOTAL}
+                {TOTAL + CHAPTERS}
                 <span className="mt-1 block font-sans text-xs font-normal normal-case text-muted-foreground">
-                  {ARTICLES} peer-reviewed articles
+                  {ARTICLES} peer-reviewed articles · {CHAPTERS} Routledge chapters
                 </span>
               </dd>
             </div>
             <div className="bg-background p-6">
               <dt className="text-xs uppercase tracking-[0.15em] text-muted-foreground">
-                Level 2 channels
+                Total peer-reviewed (1999–2026)
               </dt>
-              <dd className="mt-2 font-display text-3xl text-foreground">{LEVEL_2}</dd>
+              <dd className="mt-2 font-display text-3xl text-foreground">
+                {TOTAL_PEER_REVIEWED_ARTICLES}
+                <span className="mt-1 block font-sans text-xs font-normal normal-case text-muted-foreground">
+                  {ARTICLES} in 2026 · {EARLIER} earlier empirical · {LEVEL_2} Level 2
+                </span>
+              </dd>
             </div>
             <div className="bg-background p-6">
               <dt className="text-xs uppercase tracking-[0.15em] text-muted-foreground">
@@ -475,9 +489,10 @@ function AcademicProfilePage() {
             </div>
           </dl>
           <p className="mt-4 text-xs text-muted-foreground">
-            Source: NVA (Nasjonalt vitenarkiv), verified October 2026. All{" "}
-            {TOTAL} items are peer-reviewed journal articles. Channel
-            levels follow the Norwegian register (HK-dir).
+            Source: NVA (Nasjonalt vitenarkiv), verified 26 November 2026.
+            Reflective essays and media commentary are kept separate from
+            peer-reviewed output. Channel levels follow the Norwegian register
+            (HK-dir).
           </p>
         </div>
       </section>

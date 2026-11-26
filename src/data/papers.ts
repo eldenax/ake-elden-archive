@@ -13,6 +13,7 @@ export type Paper = {
   slug: string;
   title: string;
   subtitle?: string;
+  authors?: string;
   affiliation: string;
   status: string;
   draftNote?: string;
@@ -27,10 +28,142 @@ export type Paper = {
   sections: PaperSection[];
   results: PaperResult[];
   conditions: { label: string; body: string }[];
+  conditionsHeading?: string;
   positioning: string;
 };
 
 export const PAPERS: Paper[] = [
+  {
+    slug: "when-institutions-cannot-answer",
+    title: "When Institutions Cannot Answer",
+    subtitle: "Two Routes to AI-Mediated Unanswerability",
+    authors: "Åke Elden & Viktor Trncik",
+    affiliation:
+      "Department of Research, NLA University College, Oslo · IBT Ingenieurbüro Trncik, Bad Krozingen",
+    status: "Published · Philosophies 11(6), 228 (25 November 2026)",
+    doi: "10.3390/philosophies11060228",
+    href: "https://doi.org/10.3390/philosophies11060228",
+    draftNote:
+      "Open access. © 2026 by the authors. Licensee MDPI, Basel, Switzerland (CC BY 4.0).",
+    themeSlug: "judgment-answerability-institutional-reason",
+    themeLabel: "Judgment, Answerability and Institutional Reason",
+    conceptSlugs: [
+      "exercisable-answerability",
+      "judgment-gap",
+      "epistemic-infrastructure",
+    ],
+    abstract:
+      "AI-mediated institutions increasingly issue determinations that affect persons while obscuring who, if anyone, can answer for what was done. This paper distinguishes two routes to such institutional unanswerability. On the institutional route, the answerable bearer is never constituted: offices, procedures, and legal authority remain, but the practices through which an institution comes to grasp and stand behind its reasons have been displaced. On the cognitive route, a bearer may be fully constituted yet unable to answer for a particular determination because the deciding grounds lie beyond what any available bearer can reach. The first route describes a present institutional pathology that is diagnostically documentable through displaced practices of institutional grasp; the second is conjectural and depends on whether answerability requires access to the operative grounds rather than warranted reliance on the system. We show that the routes share a public surface but differ in constitution, evidence, modality, and remedy. We further identify an asymmetric homology of proxy failure: institutional reason-giving does not establish institutional grasp, and system-generated explanation does not establish system comprehension. The paper argues that governance must first constitute answerable institutional agency while recognising that constitution alone may not resolve failures of reach.",
+    keywords: [
+      "answerability",
+      "AI-mediated institutions",
+      "responsibility gaps",
+      "comprehension",
+      "institutional authority",
+      "algorithmic accountability",
+    ],
+    claim:
+      "A bearer never constituted and a bearer without reach can produce the same public appearance — an institution acting on a person with no one able to answer on the merits — while demanding structurally different responses.",
+    conditionsHeading: "Constituting answerable agency",
+    conditions: [
+      {
+        label: "Sustained engagement with the grounds",
+        body: "Authorised bearers must encounter the evidence, normative standards, and case-specific considerations bearing on a determination, rather than only a system's conclusion and compressed rationale.",
+      },
+      {
+        label: "Deliberative continuity",
+        body: "Dispersed specialist, technical, and procedural contributions must be reintegrated into a coherent act of judgment that an authorised bearer can own.",
+      },
+      {
+        label: "Practical authority",
+        body: "A bearer cannot answer for a determination without effective power to revise, suspend, or withdraw it without institutional obstruction or penalty.",
+      },
+      {
+        label: "Contestational uptake & institutional memory",
+        body: "Affected persons must be able to address reasons that can enter and alter the determination before finality, within an institution that preserves its practical history of correction across time.",
+      },
+    ],
+    results: [
+      {
+        label: "Two routes, one surface",
+        statement:
+          "Institutional non-constitution (present, diagnostically documentable, repairable by design) and cognitive failure of reach (conditional, conjectural, occurring after constitution succeeds) produce the same public surface while differing in constitution, evidence, modality, and remedy.",
+      },
+      {
+        label: "Asymmetric homology of proxy failure",
+        statement:
+          "Institutional reason-giving does not by itself establish institutional grasp, and system-generated rationale does not establish system comprehension. Reason-shaped output does not settle the constitutive status of its source.",
+      },
+      {
+        label: "Three loci of constraint",
+        statement:
+          "Where a constituted bearer cannot reach the deciding grounds and warranted reliance does not suffice, governance shifts from repair to constraint across three loci — system-internal, inter-agent, and coupling-internal — plus a scope condition excluding the system where answerability on the merits cannot be sustained.",
+      },
+      {
+        label: "Priority without substitution",
+        statement:
+          "Constituting answerable institutional agency comes first because it repairs a present pathology and creates the standpoint from which reach limits can be detected; yet remedies for the two routes cannot substitute for one another.",
+      },
+    ],
+    sections: [
+      {
+        number: "1",
+        heading: "Introduction: the missing bearer",
+        summary:
+          "Separates institutional authority from institutional answerability and introduces the Dutch childcare-benefits scandal (Toeslagenaffaire) to ground the diagnosis of non-constitution.",
+      },
+      {
+        number: "2",
+        heading: "Shared ground and method",
+        summary:
+          "Distinguishes non-constitution and failure of reach from neighbouring accountability concepts and adopts a conservative standard of explanation: operational fluency licenses neither claims of comprehension nor confident denials.",
+      },
+      {
+        number: "3",
+        heading: "Non-constitution: background conditions of institutional grasp",
+        summary:
+          "Analyses how displacing reason-responsive practices prevents an answerable institutional bearer from arising even while offices, legal authority, and procedures remain intact.",
+      },
+      {
+        number: "4",
+        heading: "The cognitive route: failure of reach",
+        summary:
+          "Develops the conditional case in which a fully constituted bearer encounters determinations whose deciding grounds lie beyond what available bearers or aggregated reviewers can reach.",
+      },
+      {
+        number: "5",
+        heading: "The map: two routes, one surface",
+        summary:
+          "Compares the two routes across constitution, evidence, modality, and remedy, showing what cannot be inferred from their shared public appearance.",
+      },
+      {
+        number: "6",
+        heading: "One pattern, two constructs",
+        summary:
+          "Articulates the asymmetric homology of proxy failure between institutional reason-giving without grasp and system rationales without evidence of comprehension, and marks the residual disagreement over warranted reliance.",
+      },
+      {
+        number: "7",
+        heading: "Interaction: camouflage, detection, and dependence",
+        summary:
+          "Shows how institutional non-constitution makes potential failures of reach harder to detect and why a constituted answering role is required to diagnose them.",
+      },
+      {
+        number: "8",
+        heading: "Remedies do not substitute",
+        summary:
+          "Specifies five architectural requirements for constituting answerable agency, three loci of constraint plus a scope condition for failures of reach, and the ordering principle of priority without substitution.",
+      },
+      {
+        number: "9",
+        heading: "Conclusions",
+        summary:
+          "Summarises the boundaries preserved by the paper: the decisive governance question is whether institutional authority remains joined to a bearer capable of standing behind reasons and recognising when no answer on the merits is available.",
+      },
+    ],
+    positioning:
+      "Governance must ask which failure condition it faces before declaring that oversight, explanation, audit, or human presence has solved the problem. Recognising institutional non-constitution prevents a repairable failure of institutional design from being misread as an unavoidable consequence of technical complexity.",
+  },
   {
     slug: "action-without-acts",
     title: "Action Without Acts",

@@ -7,7 +7,7 @@ import { JOURNAL_ARTICLES } from "../data/publications";
  */
 export function LatestArticle() {
   const p = JOURNAL_ARTICLES.find(
-    (item) => item.venue === "JMIR Metascience and Research Integrity",
+    (item) => item.doi === "10.3390/philosophies11060228",
   );
   if (!p) return null;
 
@@ -17,12 +17,13 @@ export function LatestArticle() {
   return (
     <aside className="rounded-md border border-border bg-background p-6 sm:p-8">
       <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
-        Now published
+        Latest published article · November 2026
       </p>
       <h3 className="mt-4 font-display text-xl leading-snug text-foreground md:text-2xl">
         {p.title}
       </h3>
       <p className="mt-3 text-sm text-muted-foreground">
+        {p.authors ? `${p.authors} · ` : ""}
         {p.venue} · {p.year}
       </p>
       <p className="mt-4 max-w-2xl text-sm leading-relaxed text-foreground/85">
@@ -37,6 +38,15 @@ export function LatestArticle() {
         >
           Read the article
         </a>
+        {p.paperSlug && (
+          <Link
+            to="/papers/$slug"
+            params={{ slug: p.paperSlug }}
+            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+          >
+            Abstract &amp; summary
+          </Link>
+        )}
         <Link
           to="/publications"
           className="inline-flex items-center justify-center rounded-md border border-input bg-background px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-accent hover:text-accent-foreground"

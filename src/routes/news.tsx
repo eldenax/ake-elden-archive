@@ -1,5 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { JOURNAL_ARTICLES } from "../data/publications";
+import {
+  BOOK_CHAPTERS,
+  EARLIER_ARTICLES,
+  JOURNAL_ARTICLES,
+  TOTAL_PEER_REVIEWED_ARTICLES,
+} from "../data/publications";
 import { RecordFigures } from "../components/RecordFigures";
 import { LatestArticle } from "../components/LatestArticle";
 
@@ -9,16 +14,25 @@ const DESCRIPTION =
 const URL_SELF = "https://akeelden.com/news";
 
 const ARTICLES = JOURNAL_ARTICLES.length;
+const CHAPTERS = BOOK_CHAPTERS.length;
 const LEVEL_2 = JOURNAL_ARTICLES.filter((p) => p.level === "2").length;
 
 const ITEMS = [
   {
+    date: "25 November 2026",
+    heading: "New article in Philosophies: When Institutions Cannot Answer",
+    body: [
+      "Published open access in Philosophies (Vol. 11, No. 6, 228), co-authored with Viktor Trncik.",
+      "The paper distinguishes two routes to institutional unanswerability under AI mediation — institutional non-constitution and cognitive failures of reach — and argues that remedies for the two conditions cannot substitute for one another.",
+    ],
+  },
+  {
     date: "2026",
     heading: "Research output (2026)",
     body: [
-      `In 2026, ${ARTICLES} peer-reviewed journal articles entered the publication record, published online or formally accepted.`,
-      `The publications span philosophy of science, theology, AI ethics, behavioural science, health communication, and heritage studies, with ${LEVEL_2} appearing in Norwegian Register Level 2 journals.`,
-      "Together, they develop a research programme on agency, judgment, responsibility, scientific inference, and human formation under conditions of artificial intelligence.",
+      `As of 26 November 2026, ${ARTICLES} peer-reviewed journal articles and ${CHAPTERS} Routledge book chapters are registered in NVA for 2026 — bringing the verified NVA journal record to ${TOTAL_PEER_REVIEWED_ARTICLES} peer-reviewed articles across 1999–2026 (${EARLIER_ARTICLES.length} earlier empirical articles in psychology, clinical/health sciences, and STEM education).`,
+      `The 2026 articles span philosophy of science, theology, AI ethics, behavioural science, clinical and health sciences, and heritage studies, with ${LEVEL_2} appearing in Norwegian Register Level 2 journals.`,
+      "Together, they advance a research programme on agency, judgment, responsibility, scientific inference, and human formation grounded in both empirical and philosophical inquiry.",
     ],
   },
 ];

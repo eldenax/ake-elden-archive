@@ -4,6 +4,10 @@ import { z } from "zod";
 import {
   PUBLICATIONS,
   JOURNAL_ARTICLES,
+  BOOK_CHAPTERS,
+  EARLIER_ARTICLES,
+  PUBLIC_WRITING,
+  TOTAL_PEER_REVIEWED_ARTICLES,
   UNDER_REVIEW,
   ALL_ENTRIES,
   SELECTED,
@@ -19,7 +23,7 @@ import { RecordFigures } from "../components/RecordFigures";
 import { LatestArticle } from "../components/LatestArticle";
 
 const TITLE = "Publications — Åke Elden";
-const DESCRIPTION = `Publications of Åke Elden, verified against NVA: ${JOURNAL_ARTICLES.length} peer-reviewed journal articles published or accepted in 2026, across social philosophy, philosophy of science, theology, and the ethics of automated institutions.`;
+const DESCRIPTION = `Publications of Åke Elden, verified against NVA (November 2026): ${TOTAL_PEER_REVIEWED_ARTICLES} peer-reviewed journal articles (1999–2026, including ${JOURNAL_ARTICLES.length} in 2026) and ${BOOK_CHAPTERS.length} Routledge book chapters, clearly separated from manuscripts under review, working papers, and public writing.`;
 const URL_SELF = "https://akeelden.com/publications";
 
 const publicationsSearchSchema = z.object({
@@ -67,6 +71,7 @@ export const Route = createFileRoute("/publications")({
 
 const LEVEL_2 = JOURNAL_ARTICLES.filter((p) => p.level === "2").length;
 const ARTICLES = JOURNAL_ARTICLES.length;
+const EMPIRICAL_2026 = JOURNAL_ARTICLES.filter((p) => p.stream === "empirical");
 
 function PublicationsPage() {
   const { capacity } = Route.useSearch();
@@ -91,11 +96,12 @@ function PublicationsPage() {
             Peer-reviewed publications
           </h1>
           <p className="mt-6 text-base leading-relaxed text-foreground/85">
-            {ARTICLES} peer-reviewed journal articles published online or
-            formally accepted in 2026 — {LEVEL_2} of them in Level 2 channels.
-            Each entry names its journal, its contribution to the
-            programme, and — where relevant — the concept it develops.
-            Metadata is verified against NVA (Nasjonalt vitenarkiv).
+            {TOTAL_PEER_REVIEWED_ARTICLES} peer-reviewed journal articles
+            (1999–2026) and {BOOK_CHAPTERS.length} peer-reviewed Routledge book
+            chapters, verified against NVA (Nasjonalt vitenarkiv) on 26 November
+            2026 — including {ARTICLES} journal articles in 2026 ({LEVEL_2} in
+            Level 2 channels). Peer-reviewed outputs are separated below from
+            manuscripts under review, working papers, and public writing.
           </p>
 
           <RecordFigures />
@@ -225,12 +231,105 @@ function PublicationsPage() {
                     </div>
                   );
                 })}
+
+                {EMPIRICAL_2026.length > 0 && (
+                  <div>
+                    <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
+                      Interdisciplinary collaborations
+                    </p>
+                    <h3 className="mt-2 font-display text-xl text-foreground md:text-2xl">
+                      Empirical and clinical systematic reviews (2026)
+                    </h3>
+                    <div className="mt-8 space-y-10">
+                      {EMPIRICAL_2026.map((p) => (
+                        <PublicationCard key={p.title} p={p} />
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           </section>
 
+          <section className="border-b border-border bg-muted/30">
+            <div className="mx-auto max-w-3xl px-6 py-20 lg:px-8">
+              <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
+                Peer-reviewed book chapters
+              </p>
+              <h2 className="mt-3 font-display text-2xl text-foreground md:text-3xl">
+                Academic book chapters (2026)
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+                Peer-reviewed chapters registered as AcademicChapter in NVA.
+              </p>
+              <div className="mt-10 space-y-8">
+                {BOOK_CHAPTERS.map((c) => (
+                  <article key={c.title} className="border-t border-border pt-6">
+                    <h3 className="font-display text-lg leading-snug text-foreground md:text-xl">
+                      {c.title}
+                    </h3>
+                    <p className="mt-2 text-sm text-muted-foreground">{c.authors}</p>
+                    <p className="mt-3 text-base leading-relaxed text-foreground/85">
+                      {c.summary}
+                    </p>
+                    <p className="mt-3 text-sm text-foreground/85">
+                      In <em>{c.bookTitle}</em> · {c.publisher} · {c.year} · ISBN {c.isbn} ·{" "}
+                      <a
+                        href={c.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline decoration-dotted underline-offset-4 hover:text-foreground"
+                      >
+                        {c.doi ? "DOI" : "NVA record"}
+                      </a>
+                    </p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
 
-          <section>
+          <section className="border-b border-border">
+            <div className="mx-auto max-w-3xl px-6 py-20 lg:px-8">
+              <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
+                Earlier empirical record
+              </p>
+              <h2 className="mt-3 font-display text-2xl text-foreground md:text-3xl">
+                Peer-reviewed empirical articles (1999–2025)
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+                {EARLIER_ARTICLES.length} peer-reviewed journal articles in psychology and psychophysiology, clinical and health sciences, and STEM education research, verified in NVA.
+              </p>
+              <ul className="mt-10 space-y-6">
+                {EARLIER_ARTICLES.map((a) => (
+                  <li key={`${a.year}-${a.title}`} className="border-t border-border pt-5">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <h3 className="font-display text-base leading-snug text-foreground md:text-lg">
+                        {a.title}
+                      </h3>
+                      <span className="inline-flex items-center rounded-sm border border-border bg-background px-2 py-0.5 text-[0.7rem] font-medium uppercase tracking-[0.15em] text-muted-foreground">
+                        {a.field}
+                      </span>
+                    </div>
+                    <p className="mt-2 text-sm text-muted-foreground">{a.authors}</p>
+                    <p className="mt-1.5 text-sm text-foreground/85">
+                      {a.venue} · {a.year} ·{" "}
+                      <a
+                        href={a.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline decoration-dotted underline-offset-4 hover:text-foreground"
+                      >
+                        {a.doi ? "DOI" : "NVA record"}
+                      </a>
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+
+          <section className="border-b border-border bg-muted/30">
             <div className="mx-auto max-w-3xl px-6 py-20 lg:px-8">
               <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
                 Under review
@@ -247,14 +346,51 @@ function PublicationsPage() {
                   <PublicationCard key={p.title} p={p} />
                 ))}
               </div>
-              <p className="mt-10 text-sm text-muted-foreground">
+            </div>
+          </section>
+
+          <section>
+            <div className="mx-auto max-w-3xl px-6 py-20 lg:px-8">
+              <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
+                Non-peer-reviewed dissemination and drafts
+              </p>
+              <h2 className="mt-3 font-display text-2xl text-foreground md:text-3xl">
+                Public writing, working papers, and reflective notes
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+                Kept strictly separate from peer-reviewed research above: opinion pieces registered as media feature articles in NVA, unpublished academic drafts, and reflective essays.
+              </p>
+              <ul className="mt-8 space-y-4">
+                {PUBLIC_WRITING.map((item) => (
+                  <li key={item.title} className="border-t border-border pt-4">
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-display text-base text-foreground underline decoration-dotted underline-offset-4 hover:text-muted-foreground"
+                    >
+                      {item.title}
+                    </a>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      {item.kind} · {item.month} {item.year}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-8 flex flex-wrap gap-6 text-sm text-muted-foreground">
                 <Link
                   to="/research-notes"
                   className="underline decoration-dotted underline-offset-4 hover:text-foreground"
                 >
-                  Research notes: working papers and items in preparation →
+                  Working papers and drafts →
                 </Link>
-              </p>
+                <Link
+                  to="/blog"
+                  className="underline decoration-dotted underline-offset-4 hover:text-foreground"
+                >
+                  Reflective notes and essays →
+                </Link>
+              </div>
             </div>
           </section>
         </>

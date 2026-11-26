@@ -33,6 +33,10 @@ export const THEMES: Theme[] = [
     ],
 
     works: [
+      {
+        title: "When Institutions Cannot Answer: Two Routes to AI-Mediated Unanswerability",
+        status: "Published",
+      },
       { title: "Standing Is Not an Ordering", status: "Under review" },
       { title: "The Locus of Answerability", status: "Working paper" },
       { title: "ClaimBuilder.ai", note: "Applied research context" },

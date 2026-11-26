@@ -1,13 +1,20 @@
 // Guards the shape of the publication record: one peer-reviewed journal corpus,
-// with the JMIR article pointing at its published page rather than a preprint.
+// with canonical publisher links, book chapters, and earlier empirical articles matching NVA.
 // Run with: bun run check:record
 import {
   PUBLICATIONS,
   JOURNAL_ARTICLES,
+  BOOK_CHAPTERS,
+  EARLIER_ARTICLES,
+  TOTAL_PEER_REVIEWED_ARTICLES,
 } from "../src/data/publications.ts";
+import { PAPERS } from "../src/data/papers.ts";
+import { THEMES } from "../src/data/themes.ts";
 
 const VENUE = "JMIR Metascience and Research Integrity";
 const PUBLISHED_URL = "https://metascience.jmir.org/2026/1/e105907";
+const LATEST_DOI = "10.3390/philosophies11060228";
+const LATEST_URL = `https://doi.org/${LATEST_DOI}`;
 
 const failures = [];
 const check = (ok, message) => {
@@ -17,6 +24,31 @@ const check = (ok, message) => {
 check(
   PUBLICATIONS.length === JOURNAL_ARTICLES.length,
   `every record item should be a journal article (${JOURNAL_ARTICLES.length} of ${PUBLICATIONS.length})`,
+);
+check(
+  JOURNAL_ARTICLES.length === 20,
+  `expected 20 peer-reviewed 2026 journal articles verified in NVA, found ${JOURNAL_ARTICLES.length}`,
+);
+check(
+  BOOK_CHAPTERS.length === 2,
+  `expected 2 peer-reviewed 2026 Routledge book chapters verified in NVA, found ${BOOK_CHAPTERS.length}`,
+);
+check(
+  EARLIER_ARTICLES.length === 12,
+  `expected 12 earlier peer-reviewed empirical articles (1999–2025) verified in NVA, found ${EARLIER_ARTICLES.length}`,
+);
+check(
+  TOTAL_PEER_REVIEWED_ARTICLES === JOURNAL_ARTICLES.length + EARLIER_ARTICLES.length,
+  `TOTAL_PEER_REVIEWED_ARTICLES (${TOTAL_PEER_REVIEWED_ARTICLES}) should equal 2026 + earlier articles`,
+);
+
+const themeSlugs = new Set(THEMES.map((t) => t.slug));
+const unmapped = JOURNAL_ARTICLES.filter(
+  (p) => p.stream !== "empirical" && !themeSlugs.has(p.themeSlug),
+);
+check(
+  unmapped.length === 0,
+  `every 2026 journal article must map to a theme or stream="empirical" (unmapped: ${unmapped.map((p) => p.title).join(", ")})`,
 );
 
 const jmir = PUBLICATIONS.filter((p) => p.venue === VENUE);
@@ -37,6 +69,20 @@ check(
   "no record item should carry a preprint status",
 );
 
+const latest = PUBLICATIONS.find((p) => p.doi === LATEST_DOI);
+check(
+  Boolean(latest),
+  `expected Philosophies article with DOI ${LATEST_DOI} in PUBLICATIONS`,
+);
+check(
+  latest?.href === LATEST_URL,
+  `Philosophies article should link to ${LATEST_URL}, found ${latest?.href}`,
+);
+check(
+  Boolean(latest?.paperSlug && PAPERS.some((p) => p.slug === latest.paperSlug)),
+  `Philosophies article paperSlug (${latest?.paperSlug}) should exist in PAPERS`,
+);
+
 if (failures.length) {
   console.error("Publication record check FAILED:");
   for (const f of failures) console.error(`  ✗ ${f}`);
@@ -44,5 +90,5 @@ if (failures.length) {
 }
 
 console.log(
-  `Publication record check PASSED — ${JOURNAL_ARTICLES.length} peer-reviewed journal articles; the ${VENUE} article links to its published page.`,
+  `Publication record check PASSED — ${JOURNAL_ARTICLES.length} peer-reviewed 2026 articles, ${BOOK_CHAPTERS.length} Routledge chapters, ${EARLIER_ARTICLES.length} earlier empirical articles (${TOTAL_PEER_REVIEWED_ARTICLES} total journal articles).`,
 );

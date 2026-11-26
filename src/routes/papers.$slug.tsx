@@ -49,11 +49,19 @@ export const Route = createFileRoute("/papers/$slug")({
             abstract: p.abstract,
             keywords: p.keywords.join(", "),
             creativeWorkStatus: p.status,
-            author: {
-              "@type": "Person",
-              name: "Åke Elden",
-              affiliation: { "@type": "Organization", name: "NLA University College" },
-            },
+            author: p.authors
+              ? p.authors.split(/\s*&\s*|\s*,\s*/).map((name) => ({
+                  "@type": "Person",
+                  name: name.trim(),
+                }))
+              : {
+                  "@type": "Person",
+                  name: "Åke Elden",
+                  affiliation: {
+                    "@type": "Organization",
+                    name: "NLA University College",
+                  },
+                },
           }),
         },
       ],
@@ -104,7 +112,7 @@ function PaperPage() {
             </p>
           )}
           <p className="mt-6 text-sm text-muted-foreground">
-            Åke Elden · {paper.affiliation}
+            {paper.authors ?? "Åke Elden"} · {paper.affiliation}
           </p>
           {paper.href && (
             <p className="mt-3 text-sm">
@@ -158,7 +166,7 @@ function PaperPage() {
             <>
             <div className="border-t border-border pt-8">
               <h2 className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
-                The four conditions
+                {paper.conditionsHeading ?? "The four conditions"}
               </h2>
               <dl className="mt-6 space-y-6">
                 {paper.conditions.map((c: Paper["conditions"][number]) => (

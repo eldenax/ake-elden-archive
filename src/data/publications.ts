@@ -2,10 +2,13 @@ export type Capacity = "presupposed" | "transformed" | "concealed";
 
 export type Publication = {
   title: string;
+  authors?: string;
   venue: string;
   status: string;
   year?: string;
   themeSlug: string;
+  /** Distinguishes empirical clinical/health collaborations from the core philosophical programme. */
+  stream?: "programme" | "empirical";
   conceptSlug?: string;
   contribution: string;
   caseNote?: string;
@@ -20,11 +23,60 @@ export type Publication = {
   capacities?: Capacity[];
 };
 
+export type BookChapter = {
+  title: string;
+  authors: string;
+  bookTitle: string;
+  publisher: string;
+  year: string;
+  isbn: string;
+  doi?: string;
+  href: string;
+  summary: string;
+};
+
+export type EarlierArticle = {
+  title: string;
+  authors: string;
+  venue: string;
+  year: string;
+  field: "Education research" | "Clinical & health sciences" | "Psychology & psychophysiology";
+  doi?: string;
+  href: string;
+};
+
+export type PublicWritingItem = {
+  title: string;
+  year: string;
+  month: string;
+  kind: string;
+  href: string;
+};
+
 /**
  * Peer-reviewed articles that are published or formally accepted.
- * Metadata verified against NVA (Nasjonalt vitenarkiv) — see /academic-profile.
+ * Metadata verified against NVA (Nasjonalt vitenarkiv), 26 November 2026 — see /academic-profile.
  */
 export const PUBLICATIONS: Publication[] = [
+  {
+    title:
+      "When Institutions Cannot Answer: Two Routes to AI-Mediated Unanswerability",
+    authors: "Åke Elden & Viktor Trncik",
+    venue: "Philosophies",
+    status: "Published online",
+    year: "2026",
+    level: "1",
+    doi: "10.3390/philosophies11060228",
+    href: "https://doi.org/10.3390/philosophies11060228",
+    themeSlug: "judgment-answerability-institutional-reason",
+    conceptSlug: "exercisable-answerability",
+    paperSlug: "when-institutions-cannot-answer",
+    contribution:
+      "Distinguishes two routes to institutional unanswerability under AI mediation: the institutional route, where displaced practices prevent an answerable bearer from ever being constituted, and the cognitive route, where a constituted bearer cannot reach the deciding grounds of a determination. Identifies an asymmetric homology of proxy failure — neither institutional reason-giving nor system-generated explanation establishes grasp or comprehension — and argues that remedies do not substitute for one another.",
+    caseNote:
+      "The selection stage of the Dutch childcare-benefits scandal (Toeslagenaffaire) anchors the institutional diagnosis, alongside a counterfactual variant illustrating failures of reach.",
+    capacities: ["presupposed", "concealed"],
+  },
   {
     title:
       "Creaturehood Under Conditions of Optimization: AI and the Externalization of Moral Formation",
@@ -283,10 +335,195 @@ export const PUBLICATIONS: Publication[] = [
       "Asks who can answer for a scientific paper once AI systems take part in producing its reasoning. Plagiarism, invented references, and authorship disputes are treated as symptoms of a deeper shift: a researcher can stay formally responsible for claims they can no longer fully explain or defend. The article separates tools that extend a researcher's thinking from arrangements that quietly replace it, and argues that research integrity should test whether authors can still answer for what a paper claims — not only whether AI was used.",
     capacities: ["concealed"],
   },
+  {
+    title:
+      "Conservative management of piriformis syndrome: a systematic review of rehabilitation approaches and clinical outcomes",
+    authors:
+      "Shirin Aali, Farhad Rezazadeh, Nastaran Moradzadeh, Wilhelm Robert Grosz, Åke Elden, Luca Paolo Ardigò & Georgian Badicu",
+    venue: "Archives of Orthopaedic and Trauma Surgery",
+    status: "Published online",
+    year: "2026",
+    stream: "empirical",
+    href: "https://nva.sikt.no/registration/01a20f118beb-340c2ffd-3594-427e-8f2d-d91657152c30",
+    themeSlug: "empirical-health-education",
+    contribution:
+      "PRISMA 2020 systematic review (42 studies, 1,971 participants; PROSPERO CRD420251154880) evaluating conservative rehabilitation strategies for piriformis syndrome, finding support for active multimodal manual therapy and strengthening while documenting risk-of-bias and methodological limitations.",
+  },
+  {
+    title:
+      "Effects of Physical Activity–Containing Interventions on Blood-Derived Biomarkers and Non-Invasive Cardiovascular and Vascular Outcomes in Early Childhood: A Systematic Review of Randomised Controlled Trials",
+    authors:
+      "Markel Rico-González, Carlos D. Gómez-Carmona, Åke Elden, Luca Paolo Ardigò & Adrián Moreno-Villanueva",
+    venue: "Children",
+    status: "Published online",
+    year: "2026",
+    stream: "empirical",
+    doi: "10.3390/children13111474",
+    href: "https://doi.org/10.3390/children13111474",
+    themeSlug: "empirical-health-education",
+    contribution:
+      "Systematic review of randomised controlled trials in children aged 3–8 years assessing blood-derived metabolic and inflammatory biomarkers and non-invasive vascular outcomes, concluding that current randomised evidence is insufficient and requires larger trials with standardised biomarker panels.",
+  },
 ];
 
 /** Peer-reviewed journal articles — the count the national register reports. */
 export const JOURNAL_ARTICLES = PUBLICATIONS;
+
+/** Peer-reviewed academic book chapters verified in NVA (2026). */
+export const BOOK_CHAPTERS: BookChapter[] = [
+  {
+    title: "Pedometers",
+    authors: "Luca Paolo Ardigò, Åke Elden & Ursula-Georgine Småland Goth",
+    bookTitle: "Measurement of Physical Activity in Physical Education Through Technology",
+    publisher: "Routledge",
+    year: "2026",
+    isbn: "9781003765806",
+    doi: "10.4324/9781003765806",
+    href: "https://doi.org/10.4324/9781003765806",
+    summary:
+      "Examines the conceptual basis, measurement accuracy, methodological limits, and pedagogical uses of wearable step-tracking devices in school physical education.",
+  },
+  {
+    title: "Preventing Bullying in Physical Education",
+    authors: "Luca Paolo Ardigò, Åke Elden & Ursula-Georgine Småland Goth",
+    bookTitle: "Physical Education in the Primary School: Movement and Development from 6 to 12 Years",
+    publisher: "Routledge",
+    year: "2026",
+    isbn: "9781041300687",
+    href: "https://nva.sikt.no/registration/019feb7e2cf0-c294c984-df1d-4a7d-b413-b2ede57ef20a",
+    summary:
+      "Addresses prevention of bullying and social exclusion within primary-school physical education settings.",
+  },
+];
+
+/** Earlier peer-reviewed empirical articles verified in NVA (1999–2025). */
+export const EARLIER_ARTICLES: EarlierArticle[] = [
+  {
+    title: "Kartlegging av humane ferdigheter i ingeniørutdanning",
+    authors: "Karoline Lilleås Sandal, Åke Elden, Ottar Laurits Osen, Torbjørn Frantsen & Robin Trulssen Bye",
+    venue: "Nordic Journal of STEM Education, 9(2), 318–326",
+    year: "2025",
+    field: "Education research",
+    href: "https://nva.sikt.no/registration/019b975bde1c-4732a374-5658-4c80-a19e-5cbc616979c3",
+  },
+  {
+    title: "Adalimumab reduces hand bone loss in rheumatoid arthritis independent of clinical response: Subanalysis of the PREMIER study",
+    authors: "Mari Hoff, Tore Kristian Kvien, Johan Kälvesten, Åke Elden, Arthur Kavanaugh & Glenn Haugeberg",
+    venue: "BMC Musculoskeletal Disorders, 12",
+    year: "2011",
+    field: "Clinical & health sciences",
+    doi: "10.1186/1471-2474-12-54",
+    href: "https://doi.org/10.1186/1471-2474-12-54",
+  },
+  {
+    title: "Cognitive complexity and dissociative identity disorder",
+    authors: "Karl Yngvar Dale, Atle Ødegård, Finn Tschudi, Rue L. Cromwell, Buddy Saunders, Åke Elden & Arne Holte",
+    venue: "Journal of Constructivist Psychology, 23(2), 158–165",
+    year: "2010",
+    field: "Psychology & psychophysiology",
+    doi: "10.1080/10720530903563264",
+    href: "https://doi.org/10.1080/10720530903563264",
+  },
+  {
+    title: "Testing the diagnosis of dissociative identity disorder through measures of dissociation, absorption, hypnotizability and PTSD: a Norwegian pilot study",
+    authors: "Karl Yngvar Dale, Renate Berg, Åke Elden, Atle Ødegård & Arne Holte",
+    venue: "Journal of Trauma & Dissociation, 10(1), 102–112",
+    year: "2009",
+    field: "Psychology & psychophysiology",
+    doi: "10.1080/15299730802488478",
+    href: "https://doi.org/10.1080/15299730802488478",
+  },
+  {
+    title: "Adalimumab therapy reduces hand bone loss in early rheumatoid arthritis: Explorative analyses from the PREMIER study",
+    authors: "Mari Hoff, Tore Kristian Kvien, Johan Kälvesten, Åke Elden & Glenn Haugeberg",
+    venue: "Annals of the Rheumatic Diseases",
+    year: "2008",
+    field: "Clinical & health sciences",
+    doi: "10.1136/ard.2008.091264",
+    href: "https://doi.org/10.1136/ard.2008.091264",
+  },
+  {
+    title: "Dissociative identity disorder and prepulse inhibition of the acoustic startle reflex",
+    authors: "Karl Yngvar Dale, Magne Arve Flaten, Åke Elden & Arne Holte",
+    venue: "Neuropsychiatric Disease and Treatment, 4(3), 653–662",
+    year: "2008",
+    field: "Psychology & psychophysiology",
+    doi: "10.2147/NDT.S3006",
+    href: "https://doi.org/10.2147/NDT.S3006",
+  },
+  {
+    title: "Latitude-of-birth and season-of-birth effects on human color vision in the Arctic",
+    authors: "Bruno Laeng, Tim Brennen, Åke Elden, Helle Paulsen, A. Banerjee & R. Lipton",
+    venue: "Vision Research, 47",
+    year: "2007",
+    field: "Psychology & psychophysiology",
+    doi: "10.1016/j.visres.2007.03.011",
+    href: "https://doi.org/10.1016/j.visres.2007.03.011",
+  },
+  {
+    title: "Effects of background noise on the human startle reflex and prepulse inhibition",
+    authors: "Magne Arve Flaten, Eirik Inge Nordmark & Åke Elden",
+    venue: "Psychophysiology, 42, 298–305",
+    year: "2005",
+    field: "Psychology & psychophysiology",
+    doi: "10.1111/j.1469-8986.2005.00293.x",
+    href: "https://doi.org/10.1111/j.1469-8986.2005.00293.x",
+  },
+  {
+    title: "Flirting on the Internet and the hickey: A hermeneutic",
+    authors: "Richard Joseph Alapack, M. F. Blichfeldt & Åke Elden",
+    venue: "Cyberpsychology & Behavior, 8",
+    year: "2005",
+    field: "Psychology & psychophysiology",
+    href: "https://nva.sikt.no/registration/0198cc7e361a-cb53b99a-8bc5-4864-a623-a7c2da276f53",
+  },
+  {
+    title: "A comparison of different methods in the quantification of prepulse inhibition",
+    authors: "Terry D. Blumenthal, Åke Elden & Magne Arve Flaten",
+    venue: "Psychophysiology",
+    year: "2004",
+    field: "Psychology & psychophysiology",
+    href: "https://nva.sikt.no/registration/0198cc6e69b8-6ac06f06-0636-409b-a6ea-0bc2f203634f",
+  },
+  {
+    title: "Caffeine and prepulse inhibition of the acoustic startle reflex",
+    authors: "Magne Arve Flaten & Åke Elden",
+    venue: "Psychopharmacology, 147, 322–330",
+    year: "1999",
+    field: "Psychology & psychophysiology",
+    href: "https://nva.sikt.no/registration/0198cc46994a-cfac5656-2e8c-4364-b301-49b5863069ff",
+  },
+  {
+    title: "Effects of automatic and controlled processing on short lead interval startle modification",
+    authors: "Åke Elden & Magne Arve Flaten",
+    venue: "Psychophysiology, 36, S49",
+    year: "1999",
+    field: "Psychology & psychophysiology",
+    href: "https://nva.sikt.no/registration/0198cc44a6cb-689ab535-dd91-408c-8845-a911b9efaf51",
+  },
+];
+
+/** Registered public commentary / media feature articles in NVA (non-peer-reviewed dissemination). */
+export const PUBLIC_WRITING: PublicWritingItem[] = [
+  {
+    title: "Kunstig intelligens former valgene våre. Hvem blir vi av det?",
+    year: "2026",
+    month: "May",
+    kind: "Media feature article",
+    href: "https://nva.sikt.no/registration/019ff186a46c-349260f9-398e-4292-8421-84d6f25b659d",
+  },
+  {
+    title: "AI Replaces Expertise With Synthetic Authority",
+    year: "2026",
+    month: "February",
+    kind: "Opinion · Inside Higher Ed",
+    href: "https://nva.sikt.no/registration/019ff18c37bc-f1ed31ae-cc09-4314-9d33-468c6d07e133",
+  },
+];
+
+/** Total peer-reviewed journal articles verified in NVA across 1999–2026. */
+export const TOTAL_PEER_REVIEWED_ARTICLES =
+  JOURNAL_ARTICLES.length + EARLIER_ARTICLES.length;
 
 /**
  * Manuscripts under review or under revision. Formally distinct from the

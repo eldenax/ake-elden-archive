@@ -1,7 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import {
+  BOOK_CHAPTERS,
+  EARLIER_ARTICLES,
+  JOURNAL_ARTICLES,
+  TOTAL_PEER_REVIEWED_ARTICLES,
+} from "../data/publications";
 
 const TITLE = "Curriculum Vitae — Dr. Åke Elden";
-const DESCRIPTION = "Academic CV of Dr. Åke Elden, Researcher and Research Advisor at NLA University College, Oslo.";
+const DESCRIPTION =
+  "Academic CV of Dr. Åke Elden (PhD / Dr.psychol.), Researcher and Research Advisor at NLA University College, Oslo.";
 
 const URL_SELF = "https://akeelden.com/cv";
 
@@ -111,7 +118,7 @@ function CVPage() {
       {/* CV header */}
       <header className="border-b border-border pb-8">
         <h1 className="font-display text-4xl text-foreground md:text-5xl">
-          Åke Elden, PhD
+          Åke Elden, PhD (Dr.psychol.)
         </h1>
         <p className="mt-3 font-display text-lg italic text-foreground/80">
           Researcher and Research Advisor · NLA University College · Oslo, Norway
@@ -200,8 +207,19 @@ function CVPage() {
           ))}
         </ul>
         <p className="mt-6 text-sm text-muted-foreground">
-          A full list of peer-reviewed publications is maintained through the
-          scholarly profiles below.
+          Verified NVA record (26 November 2026): {TOTAL_PEER_REVIEWED_ARTICLES}{" "}
+          peer-reviewed journal articles (1999–2026, including{" "}
+          {JOURNAL_ARTICLES.length} in 2026 and {EARLIER_ARTICLES.length} earlier
+          empirical studies in psychology, clinical/health sciences, and STEM
+          education) and {BOOK_CHAPTERS.length} peer-reviewed Routledge book
+          chapters. See the full categorised record on{" "}
+          <Link
+            to="/publications"
+            className="text-foreground underline decoration-dotted underline-offset-4 hover:decoration-solid"
+          >
+            Publications
+          </Link>{" "}
+          or the scholarly profiles below.
         </p>
       </section>
 
@@ -233,7 +251,7 @@ function CVPage() {
           to save as PDF.
         </p>
         <p className="mt-1">
-          © {new Date().getFullYear()} Åke Elden · Last updated: July 2026
+          © {new Date().getFullYear()} Åke Elden · Last updated: November 2026
         </p>
       </footer>
     </div>

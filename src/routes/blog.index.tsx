@@ -37,6 +37,11 @@ function BlogIndex() {
             Shorter pieces that connect the concepts, publications, and applied
             work of the programme.
           </p>
+          <p className="mt-6 rounded-md border border-border bg-muted/40 px-4 py-3 text-sm leading-relaxed text-foreground/80">
+            These pieces are reflective notes, essays, and public writing — not peer-reviewed research. For verified peer-reviewed journal articles and book chapters, see{" "}
+            <Link to="/publications" className="underline decoration-dotted underline-offset-4 hover:text-foreground">Publications</Link>. For unpublished academic drafts, see{" "}
+            <Link to="/research-notes" className="underline decoration-dotted underline-offset-4 hover:text-foreground">Working papers</Link>.
+          </p>
         </div>
       </section>
 

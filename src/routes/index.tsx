@@ -1,12 +1,18 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import portrait from "../assets/ake-elden-portrait.jpg.asset.json";
 import { Button } from "../components/ui/button";
-import { SELECTED } from "../data/publications";
+import {
+  BOOK_CHAPTERS,
+  EARLIER_ARTICLES,
+  JOURNAL_ARTICLES,
+  SELECTED,
+  TOTAL_PEER_REVIEWED_ARTICLES,
+} from "../data/publications";
 
 const TITLE =
   "Åke Elden, PhD — Philosophy of Technology, Social Epistemology, Theological-Anthropology";
 const DESCRIPTION =
-  "Åke Elden is a researcher and research advisor at NLA University College. He explores how technology changes our ability to judge, act freely, and take responsibility.";
+  "Åke Elden, PhD (Dr.psychol.), is a Researcher and Research Advisor at NLA University College. His work spans philosophy of technology, social epistemology, theological-anthropology, and empirical research in psychology, health sciences, and education.";
 const URL_SELF = "https://akeelden.com/";
 
 export const Route = createFileRoute("/")({
@@ -49,7 +55,7 @@ function Index() {
         <div className="max-w-xl">
           <p className="text-sm text-muted-foreground">Philosophy · Technology · Theology · Anthropology</p>
           <h1 className="mt-4 font-display text-4xl leading-tight tracking-normal text-foreground md:text-5xl">
-            Åke Elden<span className="mt-2 block font-sans text-base text-muted-foreground">PhD · Researcher and Research Advisor, NLA University College</span>
+            Åke Elden<span className="mt-2 block font-sans text-base text-muted-foreground">PhD (Dr.psychol.) · Researcher and Research Advisor, NLA University College</span>
           </h1>
           <p className="mt-7 text-lg leading-relaxed text-foreground">
             What makes it possible for us to judge, act freely, and take responsibility?
@@ -91,8 +97,12 @@ function Index() {
               </Button>
             </div>
             <div className="divide-y divide-border border-y border-border">
+              <Link to="/publications" className="flex items-center justify-between gap-4 py-5 text-foreground hover:underline underline-offset-4">
+                <span><span className="block font-display text-lg tracking-normal">Peer-reviewed publications</span><span className="mt-1 block text-sm text-muted-foreground">{TOTAL_PEER_REVIEWED_ARTICLES} journal articles (1999–2026) and {BOOK_CHAPTERS.length} Routledge chapters in NVA</span></span>
+                <span aria-hidden="true">→</span>
+              </Link>
               <Link to="/blog" className="flex items-center justify-between gap-4 py-5 text-foreground hover:underline underline-offset-4">
-                <span><span className="block font-display text-lg tracking-normal">From the blog</span><span className="mt-1 block text-sm text-muted-foreground">Essays on human life and a changing world</span></span>
+                <span><span className="block font-display text-lg tracking-normal">Reflective notes &amp; essays</span><span className="mt-1 block text-sm text-muted-foreground">Public writing and working reflections — separate from peer-reviewed research</span></span>
                 <span aria-hidden="true">→</span>
               </Link>
               <Link to="/contact" className="flex items-center justify-between gap-4 py-5 text-foreground hover:underline underline-offset-4">
@@ -104,11 +114,38 @@ function Index() {
         </div>
       </section>
 
+      <section className="border-t border-border">
+        <div className="mx-auto max-w-6xl px-6 py-12 lg:px-8">
+          <div className="max-w-3xl">
+            <h2 className="font-display text-2xl leading-snug tracking-normal text-foreground">
+              Empirical and interdisciplinary breadth
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+              The philosophical programme grows out of more than two decades of empirical and regulated research — spanning experimental psychology and psychophysiology (Dr.psychol.), clinical and health sciences, and education research. Alongside {JOURNAL_ARTICLES.length} peer-reviewed journal articles and {BOOK_CHAPTERS.length} Routledge book chapters in 2026, the verified NVA record includes {EARLIER_ARTICLES.length} earlier empirical articles (1999–2025).
+            </p>
+          </div>
+          <div className="mt-8 grid gap-6 sm:grid-cols-3">
+            <div className="border-t border-border pt-4">
+              <p className="font-display text-base text-foreground">Psychology &amp; psychophysiology</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Experimental work on attention, prepulse inhibition, colour vision, and clinical assessment (UiT, 1999–2010).</p>
+            </div>
+            <div className="border-t border-border pt-4">
+              <p className="font-display text-base text-foreground">Health &amp; life sciences</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Clinical rheumatology trials (PREMIER) and 2026 systematic reviews in rehabilitation, paediatrics, and health communication.</p>
+            </div>
+            <div className="border-t border-border pt-4">
+              <p className="font-display text-base text-foreground">Education &amp; technology</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Human skills in STEM engineering education, Routledge chapters on physical education, and AI governance.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="border-t border-border bg-secondary/30">
         <div className="mx-auto max-w-6xl px-6 py-12 lg:px-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <h2 className="font-display text-2xl tracking-normal text-foreground">Selected publications</h2>
-            <Button asChild variant="link" className="px-0"><Link to="/publications">All publications →</Link></Button>
+            <h2 className="font-display text-2xl tracking-normal text-foreground">Selected peer-reviewed articles (2026)</h2>
+            <Button asChild variant="link" className="px-0"><Link to="/publications">Full publication record →</Link></Button>
           </div>
           <ol className="mt-6 grid gap-x-12 md:grid-cols-2">
             {SELECTED.map((p) => (
