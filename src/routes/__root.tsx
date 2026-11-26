@@ -185,6 +185,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "me", href: "https://orcid.org/0009-0003-0965-7666" },
     ],
     scripts: [
       { type: "application/ld+json", children: JSON.stringify(PERSON_JSONLD) },
@@ -326,7 +327,7 @@ function Footer() {
               <a
                 href="https://orcid.org/0009-0003-0965-7666"
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="me noopener noreferrer"
                 className="underline decoration-dotted underline-offset-4 hover:text-foreground"
               >
                 0009-0003-0965-7666
@@ -344,7 +345,7 @@ function Footer() {
                 <a
                   href="https://orcid.org/0009-0003-0965-7666"
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="me noopener noreferrer"
                   className="text-muted-foreground underline decoration-dotted underline-offset-4 hover:text-foreground"
                 >
                   ORCID

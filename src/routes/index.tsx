@@ -39,7 +39,12 @@ export const Route = createFileRoute("/")({
           mainEntity: {
             "@type": "Person",
             name: "Åke Elden",
+            url: URL_SELF,
             identifier: "https://orcid.org/0009-0003-0965-7666",
+            sameAs: [
+              "https://orcid.org/0009-0003-0965-7666",
+              "https://nva.sikt.no/research-profile/57416",
+            ],
           },
         }),
       },
@@ -67,6 +72,17 @@ function Index() {
             <Button asChild><Link to="/inquiry">Explore my research →</Link></Button>
             <Button asChild variant="link"><Link to="/academic-profile">About me</Link></Button>
           </div>
+          <p className="mt-5 text-xs text-muted-foreground">
+            ORCID:{" "}
+            <a
+              href="https://orcid.org/0009-0003-0965-7666"
+              target="_blank"
+              rel="me noopener noreferrer"
+              className="underline decoration-dotted underline-offset-4 hover:text-foreground"
+            >
+              0009-0003-0965-7666
+            </a>
+          </p>
         </div>
         <figure className="mx-auto w-full max-w-[240px] sm:max-w-[350px]">
           <img

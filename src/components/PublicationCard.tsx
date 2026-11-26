@@ -95,6 +95,24 @@ export function PublicationCard({ p }: { p: Publication }) {
           ) : null}
         </dd>
 
+        {p.videoUrl && (
+          <>
+            <dt className="text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
+              Video
+            </dt>
+            <dd>
+              <a
+                href={p.videoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-dotted underline-offset-4 text-foreground/85 hover:text-foreground"
+              >
+                {p.videoTitle ?? "Watch author video"} →
+              </a>
+            </dd>
+          </>
+        )}
+
         {concept && (
           <>
             <dt className="text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">

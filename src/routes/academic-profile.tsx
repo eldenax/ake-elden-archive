@@ -227,7 +227,7 @@ function AcademicProfilePage() {
             <a
               href="https://orcid.org/0009-0003-0965-7666"
               target="_blank"
-              rel="noopener noreferrer"
+              rel="me noopener noreferrer"
               className="inline-flex items-center justify-center rounded-md border border-input bg-background px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-accent"
             >
               ORCID 0009-0003-0965-7666

@@ -82,6 +82,52 @@ function NewsPage() {
 
       <section>
         <div className="mx-auto max-w-3xl px-6 py-16 lg:px-8 space-y-12">
+          <article className="border-t border-border pt-8">
+            <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
+              25 November 2026 · Video · JMIR Publications
+            </p>
+            <h2 className="mt-3 font-display text-2xl text-foreground md:text-3xl">
+              Beyond AI Disclosure in Research
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-foreground/85">
+              Author video published by JMIR Publications discussing{" "}
+              <em>
+                Derivative Epistemic Agency: AI-Mediated Scientific Cognition
+                and the Limits of Human Answerability
+              </em>{" "}
+              in <em>JMIR Metascience and Research Integrity</em> (DOI{" "}
+              <a
+                href="https://metascience.jmir.org/2026/1/e105907"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-dotted underline-offset-4 hover:text-foreground"
+              >
+                10.2196/105907
+              </a>
+              ).
+            </p>
+            <div className="mt-6 aspect-video w-full overflow-hidden rounded-md border border-border bg-muted/30">
+              <iframe
+                className="h-full w-full"
+                src="https://www.youtube-nocookie.com/embed/LW9HTcRjN7o"
+                title="Beyond AI Disclosure in Research | JMIR Metascience and Research Integrity"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
+            </div>
+            <p className="mt-3 text-sm text-muted-foreground">
+              <a
+                href="https://www.youtube.com/watch?v=LW9HTcRjN7o"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-dotted underline-offset-4 hover:text-foreground"
+              >
+                Watch on YouTube →
+              </a>
+            </p>
+          </article>
           {ITEMS.map((item) => (
             <article key={item.heading} className="border-t border-border pt-8">
               <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">

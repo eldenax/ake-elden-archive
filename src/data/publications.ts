@@ -15,6 +15,8 @@ export type Publication = {
   href?: string;
   paperSlug?: string;
   doi?: string;
+  videoUrl?: string;
+  videoTitle?: string;
   /** Norwegian publication channel level (NSD/HK-dir): "2", "1", "0". */
   level?: string;
   selected?: boolean;
@@ -328,7 +330,10 @@ export const PUBLICATIONS: Publication[] = [
     venue: "JMIR Metascience and Research Integrity",
     status: "Published online",
     year: "2026",
+    doi: "10.2196/105907",
     href: "https://metascience.jmir.org/2026/1/e105907",
+    videoUrl: "https://www.youtube.com/watch?v=LW9HTcRjN7o",
+    videoTitle: "Beyond AI Disclosure in Research (JMIR Publications video, 2:44)",
     themeSlug: "explanation-object-constitution-philosophy-of-science",
     conceptSlug: "exercisable-answerability",
     contribution:
@@ -505,6 +510,13 @@ export const EARLIER_ARTICLES: EarlierArticle[] = [
 
 /** Registered public commentary / media feature articles in NVA (non-peer-reviewed dissemination). */
 export const PUBLIC_WRITING: PublicWritingItem[] = [
+  {
+    title: "Beyond AI Disclosure in Research — Author video (JMIR Metascience and Research Integrity)",
+    year: "2026",
+    month: "November",
+    kind: "Video · JMIR Publications (YouTube)",
+    href: "https://www.youtube.com/watch?v=LW9HTcRjN7o",
+  },
   {
     title: "Kunstig intelligens former valgene våre. Hvem blir vi av det?",
     year: "2026",
