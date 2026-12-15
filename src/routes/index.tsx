@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import portrait from "../assets/ake-elden-portrait.jpg.asset.json";
 import { Button } from "../components/ui/button";
+import { LatestArticle } from "../components/LatestArticle";
 import {
   BOOK_CHAPTERS,
   EARLIER_ARTICLES,
@@ -94,6 +95,17 @@ function Index() {
             fetchPriority="high"
           />
         </figure>
+      </section>
+
+      <section className="border-t border-border bg-secondary/30">
+        <div className="mx-auto max-w-6xl px-6 py-10 lg:px-8">
+          <LatestArticle />
+          <p className="mt-4 text-sm text-muted-foreground">
+            <Link to="/blog/$slug" params={{ slug: "when-institutions-cannot-answer" }} className="underline decoration-dotted underline-offset-4 hover:text-foreground">
+              Read a plain-language introduction to the article →
+            </Link>
+          </p>
+        </div>
       </section>
 
       <section className="border-t border-border">

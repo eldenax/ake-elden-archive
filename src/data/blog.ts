@@ -18,6 +18,65 @@ export type BlogPost = {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "when-institutions-cannot-answer",
+    title: "When Institutions Cannot Answer: Two Ways an Answer Can Go Missing",
+    date: "2026-12-15",
+    readingTime: "5 min read",
+    description:
+      "A plain-language introduction to a new article in Philosophies, written with Viktor Trncik, on why AI-mediated institutions can decide about people while no one is able to answer for the decision.",
+    lede: "An institution decides something about you: a benefit is stopped, an application is flagged, a claim is refused. You ask why. You receive a letter, a reference to a rule, perhaps a short explanation produced by a system. What you do not receive is an answer from someone who actually grasps the reasons and could change the outcome if you showed them to be wrong.\n\nIn a new article in Philosophies, Viktor Trncik and I ask how this situation arises. Our claim is that it can arise in two quite different ways, and that the difference matters for what should be done about it.",
+    sections: [
+      {
+        heading: "Authority is not the same as being able to answer",
+        paragraphs: [
+          "An institution can have every formal thing in place: offices, procedures, legal authority, a named decision-maker. None of this guarantees that anyone in the institution can stand behind a particular decision on its merits.",
+          "Being answerable means more than being the one who signs. It means being able to say what the decision rested on, to hear an objection, and to revise the decision when the objection holds. When AI systems take part in producing decisions, this ability can disappear while the formal structure stays exactly as it was.",
+        ],
+        concepts: ["exercisable-answerability"],
+      },
+      {
+        heading: "The first way: the one who should answer never comes into being",
+        paragraphs: [
+          "On what we call the institutional route, the practices through which an institution comes to grasp its own reasons have been displaced. Case workers meet a system's conclusion and a compressed rationale rather than the evidence and the considerations that bear on the case. Specialist contributions are spread across units and never brought back together into a judgment someone can own.",
+          "The result is that there is nobody to ask. Not because someone is hiding, but because the answerable party was never formed. We use the selection stage of the Dutch childcare-benefits scandal (the Toeslagenaffaire) to anchor this diagnosis.",
+          "This is a present problem, and it can be documented by looking at which practices have been displaced. It can also be repaired by design.",
+        ],
+        concepts: ["judgment-gap", "epistemic-infrastructure"],
+      },
+      {
+        heading: "The second way: someone is there, but cannot reach the grounds",
+        paragraphs: [
+          "On the cognitive route, the institution has done everything right. There is a well-formed, responsible decision-maker. Yet for a particular decision, the grounds that actually settled the matter lie beyond what any available person, or any group of reviewers, can reach.",
+          "We treat this route as conjectural. Whether it is a real failure depends on an open question: does answering for a decision require access to the grounds that did the work, or is well-founded reliance on the system enough? The article does not pretend to have settled that question. It shows what follows if reliance is not enough.",
+        ],
+      },
+      {
+        heading: "Same surface, different problem",
+        paragraphs: [
+          "From the outside the two routes look identical: an institution acts on a person and no one can answer on the merits. Underneath they differ in what has gone wrong, in what evidence would show it, in whether it is actual or possible, and in what would fix it.",
+          "They also share a trap. An institution that gives reasons has not thereby shown that it grasps them. A system that produces an explanation has not thereby shown that it comprehends anything. Output shaped like a reason does not tell us what kind of source it came from.",
+        ],
+      },
+      {
+        heading: "What this means for governance",
+        paragraphs: [
+          "The first task is to build institutions in which someone can answer. We describe what that takes: sustained engagement with the grounds of a decision, continuity of deliberation across the people involved, real power to revise or withdraw a decision, and room for the affected person's objections to enter before the decision is final.",
+          "This comes first because it repairs a problem we already have, and because only an institution that can answer is in a position to notice when it has reached the limit of what it can grasp.",
+          "But it does not solve everything. Where a well-formed decision-maker still cannot reach the grounds, the response shifts from repair to constraint: limits on the system, on how systems interact, and on how they are coupled to human decisions. In some cases the right conclusion is that the system should not be used for that kind of decision at all.",
+        ],
+        concepts: ["systemic-friction"],
+      },
+    ],
+    closing: [
+      "The article is open access. It is written for readers in philosophy and AI governance, but the question behind it is an ordinary one: when a decision is made about me, is there anyone who can answer for it?",
+    ],
+    relatedArticle: {
+      title: "When Institutions Cannot Answer: Two Routes to AI-Mediated Unanswerability",
+      href: "https://doi.org/10.3390/philosophies11060228",
+      venue: "Philosophies 11(6), 228 · Åke Elden & Viktor Trncik",
+    },
+  },
+  {
     slug: "hva-bor-vi-utrustes-med-i-mote-med-kunstig-intelligens",
     title: "Hva bør vi utrustes med i møte med kunstig intelligens?",
     date: "2026-11-07",
