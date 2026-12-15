@@ -30,7 +30,7 @@ const ITEMS = [
     date: "2026",
     heading: "Research output (2026)",
     body: [
-      `As of 26 November 2026, ${ARTICLES} peer-reviewed journal articles and ${CHAPTERS} Routledge book chapters are registered in NVA for 2026 — bringing the verified NVA journal record to ${TOTAL_PEER_REVIEWED_ARTICLES} peer-reviewed articles across 1999–2026 (${EARLIER_ARTICLES.length} earlier empirical articles in psychology, clinical/health sciences, and STEM education).`,
+      `As of 15 December 2026, ${ARTICLES} peer-reviewed journal articles and ${CHAPTERS} Routledge book chapters are registered in NVA for 2026 — bringing the verified NVA journal record to ${TOTAL_PEER_REVIEWED_ARTICLES} peer-reviewed articles across 1999–2026 (${EARLIER_ARTICLES.length} earlier empirical articles in psychology, clinical/health sciences, and STEM education).`,
       `The 2026 articles span philosophy of science, theology, AI ethics, behavioural science, clinical and health sciences, and heritage studies, with ${LEVEL_2} appearing in Norwegian Register Level 2 journals.`,
       "Together, they advance a research programme on agency, judgment, responsibility, scientific inference, and human formation grounded in both empirical and philosophical inquiry.",
     ],

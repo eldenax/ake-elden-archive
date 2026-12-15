@@ -57,7 +57,7 @@ export type PublicWritingItem = {
 
 /**
  * Peer-reviewed articles that are published or formally accepted.
- * Metadata verified against NVA (Nasjonalt vitenarkiv), 26 November 2026 — see /academic-profile.
+ * Metadata verified against NVA (Nasjonalt vitenarkiv), 15 December 2026 — see /academic-profile.
  */
 export const PUBLICATIONS: Publication[] = [
   {
@@ -342,6 +342,21 @@ export const PUBLICATIONS: Publication[] = [
   },
   {
     title:
+      "Effectiveness of an eight week myofascial release intervention on walking ground reaction force in older adults with iliopsoas tightness: A randomized controlled trial",
+    authors:
+      "Farhad Rezazadeh, Shirin Aali, Georgian Badicu, Mahsa Nabati Sefidehkhan, Åke Elden & Luca Paolo Ardigò",
+    venue: "PLOS ONE",
+    status: "Published online",
+    year: "2026",
+    stream: "empirical",
+    doi: "10.1371/journal.pone.0362606",
+    href: "https://doi.org/10.1371/journal.pone.0362606",
+    themeSlug: "empirical-health-education",
+    contribution:
+      "Randomised controlled trial testing whether an eight-week myofascial release programme aimed at the iliopsoas muscle changes how older adults with iliopsoas tightness load the ground when they walk, measured through ground reaction forces.",
+  },
+  {
+    title:
       "Conservative management of piriformis syndrome: a systematic review of rehabilitation approaches and clinical outcomes",
     authors:
       "Shirin Aali, Farhad Rezazadeh, Nastaran Moradzadeh, Wilhelm Robert Grosz, Åke Elden, Luca Paolo Ardigò & Georgian Badicu",
@@ -376,6 +391,17 @@ export const JOURNAL_ARTICLES = PUBLICATIONS;
 
 /** Peer-reviewed academic book chapters verified in NVA (2026). */
 export const BOOK_CHAPTERS: BookChapter[] = [
+  {
+    title: "Importance of Monitoring the Training Load in Real-Time",
+    authors: "Luca Paolo Ardigò, Åke Elden & Ursula-Georgine Småland Goth",
+    bookTitle: "Monitoring Workloads in Team Sports: Current and Future Perspectives",
+    publisher: "Routledge",
+    year: "2026",
+    isbn: "9781041218142",
+    href: "https://nva.sikt.no/registration/01a247138f0b-1835ba9e-88c8-407e-b0b0-b64930e24052",
+    summary:
+      "Sets out the conceptual basis and practical value of monitoring training load as it happens, so that coaches can adjust a session while it is under way rather than only review it afterwards (pp. 297–305).",
+  },
   {
     title: "Pedometers",
     authors: "Luca Paolo Ardigò, Åke Elden & Ursula-Georgine Småland Goth",

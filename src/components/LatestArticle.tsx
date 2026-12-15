@@ -17,7 +17,7 @@ export function LatestArticle() {
   return (
     <aside className="rounded-md border border-border bg-background p-6 sm:p-8">
       <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
-        Latest published article · November 2026
+        Latest article in the core programme · November 2026
       </p>
       <h3 className="mt-4 font-display text-xl leading-snug text-foreground md:text-2xl">
         {p.title}

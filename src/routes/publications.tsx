@@ -98,7 +98,7 @@ function PublicationsPage() {
           <p className="mt-6 text-base leading-relaxed text-foreground/85">
             {TOTAL_PEER_REVIEWED_ARTICLES} peer-reviewed journal articles
             (1999–2026) and {BOOK_CHAPTERS.length} peer-reviewed Routledge book
-            chapters, verified against NVA (Nasjonalt vitenarkiv) on 26 November
+            chapters, verified against NVA (Nasjonalt vitenarkiv) on 15 December
             2026 — including {ARTICLES} journal articles in 2026 ({LEVEL_2} in
             Level 2 channels). Peer-reviewed outputs are separated below from
             manuscripts under review, working papers, and public writing.

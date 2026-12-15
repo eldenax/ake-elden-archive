@@ -489,7 +489,7 @@ function AcademicProfilePage() {
             </div>
           </dl>
           <p className="mt-4 text-xs text-muted-foreground">
-            Source: NVA (Nasjonalt vitenarkiv), verified 26 November 2026.
+            Source: NVA (Nasjonalt vitenarkiv), verified 15 December 2026.
             Reflective essays and media commentary are kept separate from
             peer-reviewed output. Channel levels follow the Norwegian register
             (HK-dir).

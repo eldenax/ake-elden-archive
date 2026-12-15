@@ -26,12 +26,12 @@ check(
   `every record item should be a journal article (${JOURNAL_ARTICLES.length} of ${PUBLICATIONS.length})`,
 );
 check(
-  JOURNAL_ARTICLES.length === 20,
-  `expected 20 peer-reviewed 2026 journal articles verified in NVA, found ${JOURNAL_ARTICLES.length}`,
+  JOURNAL_ARTICLES.length === 21,
+  `expected 21 peer-reviewed 2026 journal articles verified in NVA, found ${JOURNAL_ARTICLES.length}`,
 );
 check(
-  BOOK_CHAPTERS.length === 2,
-  `expected 2 peer-reviewed 2026 Routledge book chapters verified in NVA, found ${BOOK_CHAPTERS.length}`,
+  BOOK_CHAPTERS.length === 3,
+  `expected 3 peer-reviewed 2026 Routledge book chapters verified in NVA, found ${BOOK_CHAPTERS.length}`,
 );
 check(
   EARLIER_ARTICLES.length === 12,

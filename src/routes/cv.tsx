@@ -207,7 +207,7 @@ function CVPage() {
           ))}
         </ul>
         <p className="mt-6 text-sm text-muted-foreground">
-          Verified NVA record (26 November 2026): {TOTAL_PEER_REVIEWED_ARTICLES}{" "}
+          Verified NVA record (15 December 2026): {TOTAL_PEER_REVIEWED_ARTICLES}{" "}
           peer-reviewed journal articles (1999–2026, including{" "}
           {JOURNAL_ARTICLES.length} in 2026 and {EARLIER_ARTICLES.length} earlier
           empirical studies in psychology, clinical/health sciences, and STEM
