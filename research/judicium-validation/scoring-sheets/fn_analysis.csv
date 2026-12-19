@@ -1,0 +1,1 @@
+item_id(ref_id or cluster_id),case_id,arm_that_missed,dimension,likely_reason(not_looked_for|seen_judged_immaterial|domain_knowledge|outside_document|unclear),coder_initials,notes

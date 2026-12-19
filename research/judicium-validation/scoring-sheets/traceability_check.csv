@@ -1,0 +1,1 @@
+raw_finding_id,case_id,arm,quote_check(exact|near|not_found),char_overlap_pct,location_given(yes|no),location_correct(yes|no|n/a),checker(script|initials),notes

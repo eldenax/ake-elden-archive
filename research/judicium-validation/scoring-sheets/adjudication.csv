@@ -1,0 +1,1 @@
+cluster_id,case_id,adjudicator_id(A1|A2|T),validity(valid|partly|invalid|cannot_judge),materiality(0-3),passage_support(yes|partly|no),dimension(D1-D7|other),sub_code(6a|6b|6c|transition_class|blank),hindsight(yes|no),fp_cause(FP-MIS|FP-FAB|FP-HIN|FP-NOR|FP-TRV|FP-DUP|FP-OTH|blank),reason_one_sentence,arm_guess(sample only),minutes_spent,date

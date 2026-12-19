@@ -1,0 +1,1 @@
+ref_id,case_id,control_type,source_document,page_or_paragraph,type(defect_identified|criticism_rejected),description,dimension(D1-D7|other),extractor_initials,checker_agrees(yes|no),matched_cluster_ids,match_type(full|partial|none),matcher_initials,notes

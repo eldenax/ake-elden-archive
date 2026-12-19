@@ -1,0 +1,1 @@
+raw_finding_id,case_id,arm,run_id,rank,passage,location,weakness,justification,consequence,correction,materiality_claimed(material|moderate|minor),dimension_claimed(J only),split_from(if split),masked_text_file,notes
