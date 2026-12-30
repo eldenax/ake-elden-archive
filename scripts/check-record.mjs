@@ -7,6 +7,7 @@ import {
   BOOK_CHAPTERS,
   EARLIER_ARTICLES,
   TOTAL_PEER_REVIEWED_ARTICLES,
+  ACCEPTED_FORTHCOMING,
 } from "../src/data/publications.ts";
 import { PAPERS } from "../src/data/papers.ts";
 import { THEMES } from "../src/data/themes.ts";
@@ -26,20 +27,30 @@ check(
   `every record item should be a journal article (${JOURNAL_ARTICLES.length} of ${PUBLICATIONS.length})`,
 );
 check(
-  JOURNAL_ARTICLES.length === 21,
-  `expected 21 peer-reviewed 2026 journal articles verified in NVA, found ${JOURNAL_ARTICLES.length}`,
+  JOURNAL_ARTICLES.length === 27,
+  `expected 27 peer-reviewed 2026 journal articles verified in NVA, found ${JOURNAL_ARTICLES.length}`,
 );
 check(
   BOOK_CHAPTERS.length === 3,
   `expected 3 peer-reviewed 2026 Routledge book chapters verified in NVA, found ${BOOK_CHAPTERS.length}`,
 );
 check(
-  EARLIER_ARTICLES.length === 12,
-  `expected 12 earlier peer-reviewed empirical articles (1999–2025) verified in NVA, found ${EARLIER_ARTICLES.length}`,
+  EARLIER_ARTICLES.length === 13,
+  `expected 13 earlier peer-reviewed empirical articles (1999–2025) verified in NVA, found ${EARLIER_ARTICLES.length}`,
 );
 check(
   TOTAL_PEER_REVIEWED_ARTICLES === JOURNAL_ARTICLES.length + EARLIER_ARTICLES.length,
   `TOTAL_PEER_REVIEWED_ARTICLES (${TOTAL_PEER_REVIEWED_ARTICLES}) should equal 2026 + earlier articles`,
+);
+
+const tas = ACCEPTED_FORTHCOMING.find((a) => a.venue === "Theology and Science");
+check(
+  tas?.titles.length === 3,
+  `expected 3 accepted articles in Theology and Science, found ${tas?.titles.length}`,
+);
+check(
+  !PUBLICATIONS.some((p) => p.venue === "Theology and Science"),
+  "accepted Theology and Science articles must stay out of the published count until they are published",
 );
 
 const themeSlugs = new Set(THEMES.map((t) => t.slug));

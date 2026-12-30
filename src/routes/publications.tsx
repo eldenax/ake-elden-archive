@@ -8,6 +8,9 @@ import {
   EARLIER_ARTICLES,
   PUBLIC_WRITING,
   TOTAL_PEER_REVIEWED_ARTICLES,
+  ACCEPTED_FORTHCOMING,
+  ACCEPTED_FORTHCOMING_NOTE,
+  CV_ONLY_NOTE,
   UNDER_REVIEW,
   ALL_ENTRIES,
   SELECTED,
@@ -23,7 +26,7 @@ import { RecordFigures } from "../components/RecordFigures";
 import { LatestArticle } from "../components/LatestArticle";
 
 const TITLE = "Publications — Åke Elden";
-const DESCRIPTION = `Publications of Åke Elden, verified against NVA (November 2026): ${TOTAL_PEER_REVIEWED_ARTICLES} peer-reviewed journal articles (1999–2026, including ${JOURNAL_ARTICLES.length} in 2026) and ${BOOK_CHAPTERS.length} Routledge book chapters, clearly separated from manuscripts under review, working papers, and public writing.`;
+const DESCRIPTION = `Publications of Åke Elden, verified against NVA (December 2026): ${TOTAL_PEER_REVIEWED_ARTICLES} peer-reviewed journal articles (1999–2026, including ${JOURNAL_ARTICLES.length} in 2026) and ${BOOK_CHAPTERS.length} Routledge book chapters, plus ${ACCEPTED_FORTHCOMING_NOTE}; clearly separated from manuscripts under review, working papers, and public writing.`;
 const URL_SELF = "https://akeelden.com/publications";
 
 const publicationsSearchSchema = z.object({
@@ -98,9 +101,9 @@ function PublicationsPage() {
           <p className="mt-6 text-base leading-relaxed text-foreground/85">
             {TOTAL_PEER_REVIEWED_ARTICLES} peer-reviewed journal articles
             (1999–2026) and {BOOK_CHAPTERS.length} peer-reviewed Routledge book
-            chapters, verified against NVA (Nasjonalt vitenarkiv) on 15 December
+            chapters, verified against NVA (Nasjonalt vitenarkiv) on 30 December
             2026 — including {ARTICLES} journal articles in 2026 ({LEVEL_2} in
-            Level 2 channels). Peer-reviewed outputs are separated below from
+            Level 2 channels). {ACCEPTED_FORTHCOMING_NOTE}. Peer-reviewed outputs are separated below from
             manuscripts under review, working papers, and public writing.
           </p>
 
@@ -298,7 +301,7 @@ function PublicationsPage() {
                 Peer-reviewed empirical articles (1999–2025)
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                {EARLIER_ARTICLES.length} peer-reviewed journal articles in psychology and psychophysiology, clinical and health sciences, and STEM education research, verified in NVA.
+                {EARLIER_ARTICLES.length} peer-reviewed journal articles in psychology and psychophysiology, clinical and health sciences, and STEM education research, verified in NVA or listed from the CV.
               </p>
               <ul className="mt-10 space-y-6">
                 {EARLIER_ARTICLES.map((a) => (
@@ -323,6 +326,57 @@ function PublicationsPage() {
                         {a.doi ? "DOI" : "NVA record"}
                       </a>
                     </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+
+          <section className="border-b border-border">
+            <div className="mx-auto max-w-3xl px-6 py-20 lg:px-8">
+              <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
+                Accepted
+              </p>
+              <h2 className="mt-3 font-display text-2xl text-foreground md:text-3xl">
+                Accepted and forthcoming
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+                Articles formally accepted by a journal and awaiting
+                publication. They are not yet counted in the published record
+                above and will move there once they appear. {CV_ONLY_NOTE}
+              </p>
+              <ul className="mt-8 divide-y divide-border border-y border-border">
+                {ACCEPTED_FORTHCOMING.map((a) => (
+                  <li key={a.venue} className="py-6">
+                    <p className="text-sm text-muted-foreground">
+                      <span className="italic">{a.venue}</span> ·{" "}
+                      {a.titles.length} articles accepted
+                    </p>
+                    <ul className="mt-4 space-y-4">
+                      {a.titles.map((t) => (
+                        <li key={t.title}>
+                          <p className="font-display text-lg leading-snug text-foreground">
+                            {t.title}
+                          </p>
+                          <p className="mt-1 text-sm text-muted-foreground">
+                            Åke Elden · Accepted, forthcoming
+                            {t.href && (
+                              <>
+                                {" · "}
+                                <a
+                                  href={t.href}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="underline decoration-dotted underline-offset-4 hover:decoration-solid"
+                                >
+                                  {t.note ?? "Link"}
+                                </a>
+                              </>
+                            )}
+                          </p>
+                        </li>
+                      ))}
+                    </ul>
                   </li>
                 ))}
               </ul>

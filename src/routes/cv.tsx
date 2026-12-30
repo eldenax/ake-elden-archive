@@ -4,6 +4,7 @@ import {
   EARLIER_ARTICLES,
   JOURNAL_ARTICLES,
   TOTAL_PEER_REVIEWED_ARTICLES,
+  ACCEPTED_FORTHCOMING_NOTE,
 } from "../data/publications";
 
 const TITLE = "Curriculum Vitae — Dr. Åke Elden";
@@ -207,12 +208,12 @@ function CVPage() {
           ))}
         </ul>
         <p className="mt-6 text-sm text-muted-foreground">
-          Verified NVA record (15 December 2026): {TOTAL_PEER_REVIEWED_ARTICLES}{" "}
+          Verified NVA record (30 December 2026): {TOTAL_PEER_REVIEWED_ARTICLES}{" "}
           peer-reviewed journal articles (1999–2026, including{" "}
           {JOURNAL_ARTICLES.length} in 2026 and {EARLIER_ARTICLES.length} earlier
           empirical studies in psychology, clinical/health sciences, and STEM
           education) and {BOOK_CHAPTERS.length} peer-reviewed Routledge book
-          chapters. See the full categorised record on{" "}
+          chapters. {ACCEPTED_FORTHCOMING_NOTE}. See the full categorised record on{" "}
           <Link
             to="/publications"
             className="text-foreground underline decoration-dotted underline-offset-4 hover:decoration-solid"

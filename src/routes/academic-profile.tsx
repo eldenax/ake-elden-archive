@@ -4,6 +4,7 @@ import {
   BOOK_CHAPTERS,
   EARLIER_ARTICLES,
   TOTAL_PEER_REVIEWED_ARTICLES,
+  ACCEPTED_FORTHCOMING_NOTE,
 } from "../data/publications";
 import { RecordFigures } from "../components/RecordFigures";
 import { LatestArticle } from "../components/LatestArticle";
@@ -483,13 +484,18 @@ function AcademicProfilePage() {
                 Citations / h-index
               </dt>
               <dd className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                Not yet reported. The 2026 corpus is too recent for a
-                meaningful citation window.
+                <span className="block font-display text-3xl text-foreground">
+                  700+ / 11
+                </span>
+                <span className="mt-1 block text-xs">
+                  Google Scholar, December 2026 · i10-index 11
+                </span>
               </dd>
             </div>
           </dl>
           <p className="mt-4 text-xs text-muted-foreground">
-            Source: NVA (Nasjonalt vitenarkiv), verified 15 December 2026.
+            Source: NVA (Nasjonalt vitenarkiv), verified 30 December 2026.
+            {" "}{ACCEPTED_FORTHCOMING_NOTE}; they are not yet counted here.
             Reflective essays and media commentary are kept separate from
             peer-reviewed output. Channel levels follow the Norwegian register
             (HK-dir).

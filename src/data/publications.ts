@@ -57,7 +57,7 @@ export type PublicWritingItem = {
 
 /**
  * Peer-reviewed articles that are published or formally accepted.
- * Metadata verified against NVA (Nasjonalt vitenarkiv), 15 December 2026 — see /academic-profile.
+ * Metadata verified against NVA (Nasjonalt vitenarkiv), 30 December 2026, and CV version 6.0 (December 2026) — see /academic-profile.
  */
 export const PUBLICATIONS: Publication[] = [
   {
@@ -78,6 +78,50 @@ export const PUBLICATIONS: Publication[] = [
     caseNote:
       "The selection stage of the Dutch childcare-benefits scandal (Toeslagenaffaire) anchors the institutional diagnosis, alongside a counterfactual variant illustrating failures of reach.",
     capacities: ["presupposed", "concealed"],
+  },
+  {
+    title:
+      "Imposture, Idolatry, and the Kenotic Subject: Toward a Phenomenology of Theological Formation",
+    venue: "Teaching Theology and Religion",
+    status: "Published online",
+    year: "2026",
+    level: "1",
+    doi: "10.1111/teth.70043",
+    href: "https://doi.org/10.1111/teth.70043",
+    themeSlug: "formation-agency-human-subject",
+    contribution:
+      "Asks what the sense of being a fraud means when it arises in theological study. Psychology treats the impostor feeling as a distortion to be corrected. This article argues that in a discipline whose object exceeds every measure, the feeling can instead be an accurate registration of that excess by a finite mind, and proposes a kenotic epistemology grounded in receptivity rather than mastery, with two illustrative teaching practices.",
+    capacities: ["transformed"],
+  },
+  {
+    title:
+      "AI as Cognitive Prosthesis: Reflective Agency and the Design of Assistive Generative Systems",
+    venue: "Technology and Disability",
+    status: "Published online",
+    year: "2026",
+    level: "1",
+    doi: "10.1177/10554181261522801",
+    href: "https://doi.org/10.1177/10554181261522801",
+    themeSlug: "formation-agency-human-subject",
+    contribution:
+      "Considers generative AI as an assistive aid to thinking, and asks how such systems can be designed so that the person using them keeps and exercises their own reflective agency.",
+    capacities: ["transformed"],
+  },
+  {
+    title:
+      "Mimetic inversion: Opposition and dependency in reactive identity formation",
+    venue: "Journal of Classical Sociology",
+    status: "Published online",
+    year: "2026",
+    level: "1",
+    doi: "10.1177/1468795x261518781",
+    href: "https://doi.org/10.1177/1468795x261518781",
+    themeSlug: "desire-comparison-social-relations",
+    contribution:
+      "Names a pattern in which a person or group rejects an adversary yet keeps taking that adversary as the main reference point for defining themselves. Building on Girard, Goffman, and Bourdieu, the article separates opposing an authority from becoming less dependent on it, and sets out three questions for telling the two apart.",
+    caseNote:
+      "A comparison of the French and American Revolutions shows both the reach and the limits of the concept.",
+    capacities: ["concealed"],
   },
   {
     title:
@@ -217,8 +261,9 @@ export const PUBLICATIONS: Publication[] = [
     venue: "Religions",
     status: "Published online",
     year: "2026",
+    doi: "10.3390/rel17050515",
+    href: "https://doi.org/10.3390/rel17050515",
     level: "1",
-    href: "https://www.mdpi.com/2077-1444/17/5/515",
     themeSlug: "formation-agency-human-subject",
     contribution:
       "Identifies the deformation that follows when epistemic labour is automated without a corresponding reformation of the practices that labour once required of the human subject.",
@@ -230,8 +275,9 @@ export const PUBLICATIONS: Publication[] = [
     venue: "Religions",
     status: "Published online",
     year: "2026",
+    doi: "10.3390/rel17030392",
+    href: "https://doi.org/10.3390/rel17030392",
     level: "1",
-    href: "https://www.mdpi.com/2077-1444/17/3/392",
     themeSlug: "formation-agency-human-subject",
     contribution:
       "Sets an extractive order of habituation against sanctification as a formative order, and asks who holds formative sovereignty when habits are shaped predictively.",
@@ -243,8 +289,9 @@ export const PUBLICATIONS: Publication[] = [
     venue: "Philosophies",
     status: "Published online",
     year: "2026",
+    doi: "10.3390/philosophies11040105",
+    href: "https://doi.org/10.3390/philosophies11040105",
     level: "1",
-    href: "https://www.mdpi.com/2409-9287/11/4/105",
     themeSlug: "explanation-object-constitution-philosophy-of-science",
     contribution:
       "Names conceptual inflation as a systematic pathology: extending a construct beyond the explanatory entitlements conferred by its underlying object constitution.",
@@ -258,7 +305,7 @@ export const PUBLICATIONS: Publication[] = [
     venue: "New Blackfriars",
     status: "Published online",
     year: "2026",
-    level: "0",
+    level: "1",
     doi: "10.1017/nbf.2026.10162",
     href: "https://doi.org/10.1017/nbf.2026.10162",
     themeSlug: "desire-comparison-social-relations",
@@ -317,6 +364,7 @@ export const PUBLICATIONS: Publication[] = [
     venue: "Heritage",
     status: "Published online",
     year: "2026",
+    level: "1",
     doi: "10.3390/heritage9100414",
     href: "https://doi.org/10.3390/heritage9100414",
     themeSlug: "institutions-infrastructure-technological-mediation",
@@ -348,6 +396,7 @@ export const PUBLICATIONS: Publication[] = [
     venue: "PLOS ONE",
     status: "Published online",
     year: "2026",
+    level: "1",
     stream: "empirical",
     doi: "10.1371/journal.pone.0362606",
     href: "https://doi.org/10.1371/journal.pone.0362606",
@@ -363,8 +412,10 @@ export const PUBLICATIONS: Publication[] = [
     venue: "Archives of Orthopaedic and Trauma Surgery",
     status: "Published online",
     year: "2026",
+    level: "1",
+    doi: "10.1007/s00402-026-06571-2",
+    href: "https://doi.org/10.1007/s00402-026-06571-2",
     stream: "empirical",
-    href: "https://nva.sikt.no/registration/01a20f118beb-340c2ffd-3594-427e-8f2d-d91657152c30",
     themeSlug: "empirical-health-education",
     contribution:
       "PRISMA 2020 systematic review (42 studies, 1,971 participants; PROSPERO CRD420251154880) evaluating conservative rehabilitation strategies for piriformis syndrome, finding support for active multimodal manual therapy and strengthening while documenting risk-of-bias and methodological limitations.",
@@ -377,12 +428,61 @@ export const PUBLICATIONS: Publication[] = [
     venue: "Children",
     status: "Published online",
     year: "2026",
+    level: "1",
     stream: "empirical",
     doi: "10.3390/children13111474",
     href: "https://doi.org/10.3390/children13111474",
     themeSlug: "empirical-health-education",
     contribution:
       "Systematic review of randomised controlled trials in children aged 3–8 years assessing blood-derived metabolic and inflammatory biomarkers and non-invasive vascular outcomes, concluding that current randomised evidence is insufficient and requires larger trials with standardised biomarker panels.",
+  },
+  {
+    title:
+      "Process support or cognitive substitution? Faculty norms on student use of generative AI in classroom presentations",
+    authors:
+      "Hiba Abdelkafi, Luca Paolo Ardigò, Ahmed Ghorbel, Mohamed Yaakoubi, Georgian Badicu, Åke Elden, Adnene Gharbi & Omar Trabelsi",
+    venue: "Cogent Education",
+    status: "Published online",
+    year: "2026",
+    level: "1",
+    stream: "empirical",
+    doi: "10.1080/2331186x.2026.2750057",
+    href: "https://doi.org/10.1080/2331186x.2026.2750057",
+    themeSlug: "empirical-health-education",
+    contribution:
+      "Survey of 728 university teachers on 19 uses of generative AI in preparing classroom presentations. Teachers broadly accepted uses that support the student's own effort, such as language correction, design help, and feedback, and were more critical of uses that replace it, such as generating slide content or drafting the speech.",
+  },
+  {
+    title:
+      "Sex Differences in Trunk Kinematics During Landing: Implications for Biomechanical Pathways Linked to Non-contact ACL Injury Risk: A Systematic Review",
+    authors:
+      "Farhad Rezazadeh, Shirin Aali, Parinaz Fahimi, Georgian Badicu, Åke Elden & Luca Paolo Ardigò",
+    venue: "Sports Medicine - Open",
+    status: "Published online",
+    year: "2026",
+    level: "1",
+    stream: "empirical",
+    doi: "10.1186/s40798-026-01173-z",
+    href: "https://doi.org/10.1186/s40798-026-01173-z",
+    themeSlug: "empirical-health-education",
+    contribution:
+      "Systematic review (10 studies, 308 participants; PROSPERO CRD420251269850) of how women and men hold the trunk when landing from a jump. Women tended to land more upright, a posture often associated with knee-dominant loading linked to non-contact ACL injury risk, though small samples and varied methods limit the conclusions.",
+  },
+  {
+    title:
+      "Effects of school-based physical activity and mind-body programs on cortisol biomarkers in children and adolescents: a systematic review of randomized controlled trials",
+    authors:
+      "Markel Rico-González, Luca Paolo Ardigò, Åke Elden, Rui Matos & Carlos D. Gómez-Carmona",
+    venue: "Frontiers in Physiology",
+    status: "Published online",
+    year: "2026",
+    level: "1",
+    stream: "empirical",
+    doi: "10.3389/fphys.2026.2041330",
+    href: "https://doi.org/10.3389/fphys.2026.2041330",
+    themeSlug: "empirical-health-education",
+    contribution:
+      "Systematic review of 17 randomised controlled trials (3,858 participants aged about 6 to 18; PROSPERO CRD420261540432) of school-based physical activity, yoga, qigong, breathing, and mindfulness programmes. Such programmes may change specific cortisol measures, but the evidence does not show a general reduction in cortisol and its certainty is low.",
   },
 ];
 
@@ -509,6 +609,15 @@ export const EARLIER_ARTICLES: EarlierArticle[] = [
     href: "https://nva.sikt.no/registration/0198cc7e361a-cb53b99a-8bc5-4864-a623-a7c2da276f53",
   },
   {
+    title: "Similar effects of attention directed to acoustic and tactile stimuli on prepulse inhibition of acoustic startle",
+    authors: "Åke Elden & Magne Arve Flaten",
+    venue: "Scandinavian Journal of Psychology, 44(4), 363–372",
+    year: "2003",
+    field: "Psychology & psychophysiology",
+    doi: "10.1111/1467-9450.00356",
+    href: "https://doi.org/10.1111/1467-9450.00356",
+  },
+  {
     title: "A comparison of different methods in the quantification of prepulse inhibition",
     authors: "Terry D. Blumenthal, Åke Elden & Magne Arve Flaten",
     venue: "Psychophysiology",
@@ -562,6 +671,50 @@ export const PUBLIC_WRITING: PublicWritingItem[] = [
 /** Total peer-reviewed journal articles verified in NVA across 1999–2026. */
 export const TOTAL_PEER_REVIEWED_ARTICLES =
   JOURNAL_ARTICLES.length + EARLIER_ARTICLES.length;
+
+/**
+ * Articles formally accepted by a journal but not yet published or registered
+ * in NVA. Kept outside the published counts above until they appear.
+ */
+export const ACCEPTED_FORTHCOMING: {
+  venue: string;
+  titles: { title: string; note?: string; href?: string }[];
+}[] = [
+  {
+    venue: "Theology and Science",
+    titles: [
+      {
+        title:
+          "Algorithmic Formation and the Mimetic Self: Meta-Authenticity as Digital Practice",
+      },
+      { title: "Pseudo-Kenosis and Technological Mediation" },
+      {
+        title:
+          "Theological Intelligibility in Predictive Systems: A Digital-Theology Audit of Doctrinal Differentiation in a Deployed Large Language Model",
+        note: "Open data",
+        href: "https://doi.org/10.17605/OSF.IO/EA3QW",
+      },
+    ],
+  },
+];
+
+export const ACCEPTED_FORTHCOMING_TOTAL = ACCEPTED_FORTHCOMING.reduce(
+  (sum, a) => sum + a.titles.length,
+  0,
+);
+
+/** Plain sentence used wherever the accepted articles are mentioned. */
+export const ACCEPTED_FORTHCOMING_NOTE = ACCEPTED_FORTHCOMING.map(
+  (a) =>
+    `${a.titles.length} further articles have been accepted for publication in ${a.venue} and are forthcoming`,
+).join("; ");
+
+/**
+ * Articles in the record that come from the author's CV because they are not
+ * yet registered in NVA.
+ */
+export const CV_ONLY_NOTE =
+  "Two articles are listed from the author's CV and are not yet registered in NVA: the 2026 article in Technology and Disability and the 2003 article in the Scandinavian Journal of Psychology.";
 
 /**
  * Manuscripts under review or under revision. Formally distinct from the

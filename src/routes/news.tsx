@@ -4,6 +4,8 @@ import {
   EARLIER_ARTICLES,
   JOURNAL_ARTICLES,
   TOTAL_PEER_REVIEWED_ARTICLES,
+  ACCEPTED_FORTHCOMING_NOTE,
+  ACCEPTED_FORTHCOMING_TOTAL,
 } from "../data/publications";
 import { RecordFigures } from "../components/RecordFigures";
 import { LatestArticle } from "../components/LatestArticle";
@@ -19,6 +21,22 @@ const LEVEL_2 = JOURNAL_ARTICLES.filter((p) => p.level === "2").length;
 
 const ITEMS = [
   {
+    date: "December 2026",
+    heading: `${ACCEPTED_FORTHCOMING_TOTAL} articles accepted in Theology and Science`,
+    body: [
+      `${ACCEPTED_FORTHCOMING_NOTE}.`,
+      "The three articles are “Algorithmic Formation and the Mimetic Self”, “Pseudo-Kenosis and Technological Mediation”, and “Theological Intelligibility in Predictive Systems”. They join the published record as each one appears.",
+    ],
+  },
+  {
+    date: "December 2026",
+    heading: "Six new articles close the year",
+    body: [
+      "Three single-authored articles appeared late in the year: “Imposture, Idolatry, and the Kenotic Subject” in Teaching Theology and Religion, “Mimetic inversion” in the Journal of Classical Sociology, and “AI as Cognitive Prosthesis” in Technology and Disability.",
+      "Three co-authored empirical studies were published in Cogent Education, Sports Medicine - Open, and Frontiers in Physiology, on faculty norms for generative AI in student presentations, trunk movement and knee-injury risk, and school programmes and stress hormones in young people.",
+    ],
+  },
+  {
     date: "25 November 2026",
     heading: "New article in Philosophies: When Institutions Cannot Answer",
     body: [
@@ -30,8 +48,8 @@ const ITEMS = [
     date: "2026",
     heading: "Research output (2026)",
     body: [
-      `As of 15 December 2026, ${ARTICLES} peer-reviewed journal articles and ${CHAPTERS} Routledge book chapters are registered in NVA for 2026 — bringing the verified NVA journal record to ${TOTAL_PEER_REVIEWED_ARTICLES} peer-reviewed articles across 1999–2026 (${EARLIER_ARTICLES.length} earlier empirical articles in psychology, clinical/health sciences, and STEM education).`,
-      `The 2026 articles span philosophy of science, theology, AI ethics, behavioural science, clinical and health sciences, and heritage studies, with ${LEVEL_2} appearing in Norwegian Register Level 2 journals.`,
+      `As of 30 December 2026, ${ARTICLES} peer-reviewed journal articles and ${CHAPTERS} Routledge book chapters are on record for 2026 (NVA and CV) — bringing the journal record to ${TOTAL_PEER_REVIEWED_ARTICLES} peer-reviewed articles across 1999–2026 (${EARLIER_ARTICLES.length} earlier empirical articles in psychology, clinical/health sciences, and STEM education). ${ACCEPTED_FORTHCOMING_NOTE}.`,
+      `The 2026 articles span philosophy of science, theology, AI ethics, sociology, behavioural science, education, clinical and health sciences, and heritage studies, with ${LEVEL_2} appearing in Norwegian Register Level 2 journals.`,
       "Together, they advance a research programme on agency, judgment, responsibility, scientific inference, and human formation grounded in both empirical and philosophical inquiry.",
     ],
   },

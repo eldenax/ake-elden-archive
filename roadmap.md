@@ -46,3 +46,5 @@
 
 - [x] Add the uploaded “Beyond Hermeneutical Housekeeping” essay under Notes as a readable post about the diagnostic method; verify its reading and navigation.
 - [x] Add the uploaded “When the System Raises an Alarm but Cannot Explain Why” essay under Notes, harmonized with the other posts; verify its reading and navigation.
+
+- [x] Add the remaining works from CV_Ake_Elden_V6_2026.docx (incl. the four accepted Theology and Science articles) to the site

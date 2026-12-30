@@ -8,6 +8,7 @@ import {
   JOURNAL_ARTICLES,
   SELECTED,
   TOTAL_PEER_REVIEWED_ARTICLES,
+  ACCEPTED_FORTHCOMING,
 } from "../data/publications";
 
 const TITLE =
@@ -126,7 +127,7 @@ function Index() {
             </div>
             <div className="divide-y divide-border border-y border-border">
               <Link to="/publications" className="flex items-center justify-between gap-4 py-5 text-foreground hover:underline underline-offset-4">
-                <span><span className="block font-display text-lg tracking-normal">Peer-reviewed publications</span><span className="mt-1 block text-sm text-muted-foreground">{TOTAL_PEER_REVIEWED_ARTICLES} journal articles (1999–2026) and {BOOK_CHAPTERS.length} Routledge chapters in NVA</span></span>
+                <span><span className="block font-display text-lg tracking-normal">Peer-reviewed publications</span><span className="mt-1 block text-sm text-muted-foreground">{TOTAL_PEER_REVIEWED_ARTICLES} journal articles (1999–2026) and {BOOK_CHAPTERS.length} Routledge chapters in NVA{ACCEPTED_FORTHCOMING.map((a) => ` · ${a.titles.length} accepted in ${a.venue}`).join("")}</span></span>
                 <span aria-hidden="true">→</span>
               </Link>
               <Link to="/blog" className="flex items-center justify-between gap-4 py-5 text-foreground hover:underline underline-offset-4">
