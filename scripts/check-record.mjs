@@ -14,7 +14,7 @@ import { THEMES } from "../src/data/themes.ts";
 
 const VENUE = "JMIR Metascience and Research Integrity";
 const PUBLISHED_URL = "https://metascience.jmir.org/2026/1/e105907";
-const LATEST_DOI = "10.3390/philosophies11060228";
+const LATEST_DOI = "10.1177/1468795x261518781";
 const LATEST_URL = `https://doi.org/${LATEST_DOI}`;
 
 const failures = [];
@@ -83,15 +83,18 @@ check(
 const latest = PUBLICATIONS.find((p) => p.doi === LATEST_DOI);
 check(
   Boolean(latest),
-  `expected Philosophies article with DOI ${LATEST_DOI} in PUBLICATIONS`,
+  `expected the latest-article record item with DOI ${LATEST_DOI} in PUBLICATIONS`,
 );
 check(
   latest?.href === LATEST_URL,
-  `Philosophies article should link to ${LATEST_URL}, found ${latest?.href}`,
+  `the latest-article record item should link to ${LATEST_URL}, found ${latest?.href}`,
+);
+const orphanPapers = PUBLICATIONS.filter(
+  (p) => p.paperSlug && !PAPERS.some((paper) => paper.slug === p.paperSlug),
 );
 check(
-  Boolean(latest?.paperSlug && PAPERS.some((p) => p.slug === latest.paperSlug)),
-  `Philosophies article paperSlug (${latest?.paperSlug}) should exist in PAPERS`,
+  orphanPapers.length === 0,
+  `every record item with a paperSlug needs a paper page (missing: ${orphanPapers.map((p) => p.paperSlug).join(", ")})`,
 );
 
 if (failures.length) {
