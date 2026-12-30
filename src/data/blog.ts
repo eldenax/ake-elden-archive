@@ -18,6 +18,76 @@ export type BlogPost = {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "mimetic-inversion",
+    title: "Mimetic Inversion: When Opposing Someone Keeps You Tied to Them",
+    date: "2026-12-30",
+    readingTime: "5 min read",
+    description:
+      "A plain-language introduction to a new article in the Journal of Classical Sociology on mimetic inversion: rejecting an authority and yet remaining dependent on it.",
+    lede: "Someone spends years fighting a person, an institution, or a movement they despise. Their days are organised around it. Their public identity is built on being the one who opposes it. Then the adversary fades, loses power, or disappears — and something else has to be found quickly, because without it the position no longer says who they are.\n\nThis is the pattern I try to name in a new article in the Journal of Classical Sociology. I call it mimetic inversion: rejecting an adversary, and yet continuing to take that adversary as the main point of reference for defining yourself.",
+    sections: [
+      {
+        heading: "Opposition can change your beliefs without freeing you",
+        paragraphs: [
+          "Opposition often does real work. It changes what people believe, what they demand, and what they refuse to accept. What it does not automatically do is release them from the influence of the thing they oppose.",
+          "The article starts from a distinction that classical social theory already contains but rarely states on its own: the difference between opposing an authority and becoming less dependent on an authority. In ordinary discussion these two are counted as one. They are not the same thing.",
+        ],
+      },
+      {
+        heading: "What mimetic inversion names",
+        paragraphs: [
+          "Mimetic inversion is the pattern in which the rejection is genuine but the reference point stays. The adversary still sets the agenda, still supplies the vocabulary, still decides what counts as a serious position. The opposition is real; the dependence is real too.",
+          "The term is deliberately narrow. It is not a new universal theory of rebellion. It names one specific shape that reactive identity formation can take, and it is meant to be usable rather than total.",
+        ],
+      },
+      {
+        heading: "Where the idea comes from",
+        paragraphs: [
+          "The account builds on René Girard's description of mediated desire: the idea that we want things because someone else wants them, and that the model is often also the rival. Girard's insight is that the rival is not someone we escape from, but someone our wants are organised around.",
+          "Two other strands complete it. Goffman's interactional sociology helps describe how identity is performed and sustained in front of others, including in front of an adversary. Bourdieu's theory of distinction helps explain how a group marks itself off — and how that marking keeps referring back to what it marks itself off from.",
+        ],
+      },
+      {
+        heading: "Three questions for telling opposition from independence",
+        paragraphs: [
+          "The article sets out three questions for investigating whether a position is genuinely independent or still organised around its adversary.",
+          "The first: does the adversary dominate self-description? If every account of who you are is an account of what you are against, the adversary is still doing the work of defining you.",
+          "The second: can positive commitments be stated independently? A commitment that only makes sense as a reaction has not yet become a position of its own.",
+          "The third: what happens when the adversary loses its importance? This is the sharpest test. If the adversary's decline produces confusion, disorganisation, or an urgent search for a new enemy, that is evidence the orientation was towards the adversary rather than away from it.",
+        ],
+      },
+      {
+        heading: "The French and American Revolutions",
+        paragraphs: [
+          "The article compares the French and American Revolutions to show both the reach and the limits of the concept. Both were genuine oppositions to an existing authority. They differed in how far they could state positive commitments on their own terms, and in what happened once the old authority was gone.",
+          "The comparison also works as a check on the concept itself: it shows where mimetic inversion explains something well, and where using it would be an overreach.",
+        ],
+      },
+      {
+        heading: "Opposition online",
+        paragraphs: [
+          "Research on political activity online points to a further setting in which an antagonistic orientation can be rewarded. Attention tends to follow conflict, so a position built against someone can be more visible, more shareable, and more quickly recognised than a position built on its own terms.",
+          "That does not make online opposition insincere. It means the environment can make the dependent form of opposition easier to sustain than the independent one.",
+        ],
+      },
+      {
+        heading: "What the article does not say",
+        paragraphs: [
+          "The argument is not that resistance to domination is a moral failing. The article explicitly rejects treating opposition as some sort of moral defect in the people who resist.",
+          "Its claim is narrower and, I think, more useful: opposition and relative autonomy have to be examined separately. Someone can be right to resist and still be organised around what they resist.",
+        ],
+      },
+    ],
+    closing: [
+      "The article is published online in the Journal of Classical Sociology. It is written for readers in social theory, but the three questions are easy to use: who are you without the adversary, what can you state on your own terms, and what happens when the adversary stops mattering.",
+    ],
+    relatedArticle: {
+      title: "Mimetic inversion: Opposition and dependency in reactive identity formation",
+      href: "https://doi.org/10.1177/1468795x261518781",
+      venue: "Journal of Classical Sociology · Åke Elden",
+    },
+  },
+  {
     slug: "when-institutions-cannot-answer",
     title: "When Institutions Cannot Answer: Two Ways an Answer Can Go Missing",
     date: "2026-12-15",

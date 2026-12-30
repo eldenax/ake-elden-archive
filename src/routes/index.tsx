@@ -102,7 +102,7 @@ function Index() {
         <div className="mx-auto max-w-6xl px-6 py-10 lg:px-8">
           <LatestArticle />
           <p className="mt-4 text-sm text-muted-foreground">
-            <Link to="/blog/$slug" params={{ slug: "when-institutions-cannot-answer" }} className="underline decoration-dotted underline-offset-4 hover:text-foreground">
+            <Link to="/blog/$slug" params={{ slug: "mimetic-inversion" }} className="underline decoration-dotted underline-offset-4 hover:text-foreground">
               Read a plain-language introduction to the article →
             </Link>
           </p>
