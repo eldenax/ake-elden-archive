@@ -21,6 +21,7 @@ export type Database = {
           message: string | null
           status_code: number | null
         }
+        ComputedFields: never
         Insert: {
           blocked?: boolean
           id?: string
@@ -43,10 +44,11 @@ export type Database = {
           id: string
           report: string
           scope: string
-          sources: Json
+          sources: NonNullable<Json>
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error_message?: string | null
@@ -54,7 +56,7 @@ export type Database = {
           id?: string
           report?: string
           scope?: string
-          sources?: Json
+          sources?: NonNullable<Json>
           status?: string
           user_id: string
         }
@@ -65,7 +67,7 @@ export type Database = {
           id?: string
           report?: string
           scope?: string
-          sources?: Json
+          sources?: NonNullable<Json>
           status?: string
           user_id?: string
         }
@@ -75,6 +77,7 @@ export type Database = {
         Row: {
           email: string
         }
+        ComputedFields: never
         Insert: {
           email: string
         }
@@ -89,6 +92,7 @@ export type Database = {
           display_name: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           biography?: string
           display_name?: string
@@ -107,6 +111,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
