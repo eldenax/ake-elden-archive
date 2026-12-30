@@ -700,7 +700,10 @@ export const ACCEPTED_FORTHCOMING: {
         note: "Open data",
         href: "https://doi.org/10.17605/OSF.IO/EA3QW",
       },
-      { title: "Ontological Violation", subtitlePending: true },
+      {
+        title:
+          "Ontological Violation: Theological Anthropology and the Limits of Algorithmic Decision",
+      },
     ],
   },
 ];
