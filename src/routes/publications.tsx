@@ -360,6 +360,7 @@ function PublicationsPage() {
                           </p>
                           <p className="mt-1 text-sm text-muted-foreground">
                             Åke Elden · Accepted, forthcoming
+                            {t.subtitlePending && " · full title to follow"}
                             {t.href && (
                               <>
                                 {" · "}

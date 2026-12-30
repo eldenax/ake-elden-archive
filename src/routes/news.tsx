@@ -25,7 +25,7 @@ const ITEMS = [
     heading: `${ACCEPTED_FORTHCOMING_TOTAL} articles accepted in Theology and Science`,
     body: [
       `${ACCEPTED_FORTHCOMING_NOTE}.`,
-      "The three articles are “Algorithmic Formation and the Mimetic Self”, “Pseudo-Kenosis and Technological Mediation”, and “Theological Intelligibility in Predictive Systems”. They join the published record as each one appears.",
+      "The four articles are “Algorithmic Formation and the Mimetic Self”, “Pseudo-Kenosis and Technological Mediation”, “Theological Intelligibility in Predictive Systems”, and “Ontological Violation”. They join the published record as each one appears.",
     ],
   },
   {

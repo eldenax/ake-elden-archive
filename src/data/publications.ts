@@ -678,7 +678,13 @@ export const TOTAL_PEER_REVIEWED_ARTICLES =
  */
 export const ACCEPTED_FORTHCOMING: {
   venue: string;
-  titles: { title: string; note?: string; href?: string }[];
+  titles: {
+    title: string;
+    note?: string;
+    href?: string;
+    /** True while only the main title is known. */
+    subtitlePending?: boolean;
+  }[];
 }[] = [
   {
     venue: "Theology and Science",
@@ -694,6 +700,7 @@ export const ACCEPTED_FORTHCOMING: {
         note: "Open data",
         href: "https://doi.org/10.17605/OSF.IO/EA3QW",
       },
+      { title: "Ontological Violation", subtitlePending: true },
     ],
   },
 ];

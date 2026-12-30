@@ -45,8 +45,8 @@ check(
 
 const tas = ACCEPTED_FORTHCOMING.find((a) => a.venue === "Theology and Science");
 check(
-  tas?.titles.length === 3,
-  `expected 3 accepted articles in Theology and Science, found ${tas?.titles.length}`,
+  tas?.titles.length === 4,
+  `expected 4 accepted articles in Theology and Science, found ${tas?.titles.length}`,
 );
 check(
   !PUBLICATIONS.some((p) => p.venue === "Theology and Science"),
