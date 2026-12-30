@@ -103,7 +103,7 @@ function PublicationsPage() {
             (1999–2026) and {BOOK_CHAPTERS.length} peer-reviewed Routledge book
             chapters, verified against NVA (Nasjonalt vitenarkiv) on 30 December
             2026 — including {ARTICLES} journal articles in 2026 ({LEVEL_2} in
-            Level 2 channels). {ACCEPTED_FORTHCOMING_NOTE}. Peer-reviewed outputs are separated below from
+            Level 2 channels). {ACCEPTED_FORTHCOMING_NOTE}. {CV_ONLY_NOTE} Peer-reviewed outputs are separated below from
             manuscripts under review, working papers, and public writing.
           </p>
 
@@ -343,7 +343,7 @@ function PublicationsPage() {
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
                 Articles formally accepted by a journal and awaiting
                 publication. They are not yet counted in the published record
-                above and will move there once they appear. {CV_ONLY_NOTE}
+                above and will move there once they appear.
               </p>
               <ul className="mt-8 divide-y divide-border border-y border-border">
                 {ACCEPTED_FORTHCOMING.map((a) => (
