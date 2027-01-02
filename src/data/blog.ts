@@ -21,22 +21,24 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: "mimetic-inversion",
     title: "Mimetic Inversion: When Opposing Someone Keeps You Tied to Them",
     date: "2026-12-30",
-    readingTime: "5 min read",
+    readingTime: "7 min read",
     description:
       "A plain-language introduction to a new article in the Journal of Classical Sociology on mimetic inversion: rejecting an authority and yet remaining dependent on it.",
-    lede: "Someone spends years fighting a person, an institution, or a movement they despise. Their days are organised around it. Their public identity is built on being the one who opposes it. Then the adversary fades, loses power, or disappears — and something else has to be found quickly, because without it the position no longer says who they are.\n\nThis is the pattern I try to name in a new article in the Journal of Classical Sociology. I call it mimetic inversion: rejecting an adversary, and yet continuing to take that adversary as the main point of reference for defining yourself.",
+    lede: "In short, mimetic inversion names a common blind spot in how we understand conflict and identity: being strongly against something is not the same as being free from it.\n\nYou can wholeheartedly reject a person, a system, or an ideology — the resistance is real — and still let your opponent shape your entire agenda, your language, and your sense of who you are. The opponent remains your compass, only with the direction reversed. This is the pattern I explore in my article in the Journal of Classical Sociology.",
     sections: [
       {
         heading: "Opposition can change your beliefs without freeing you",
         paragraphs: [
           "Opposition often does real work. It changes what people believe, what they demand, and what they refuse to accept. What it does not automatically do is release them from the influence of the thing they oppose.",
           "The article starts from a distinction that classical social theory already contains but rarely states on its own: the difference between opposing an authority and becoming less dependent on an authority. In ordinary discussion these two are counted as one. They are not the same thing.",
+          "Opposition means: I reject X and fight against X. Autonomy means: X no longer determines who I am or what I believe. Mimetic inversion occurs when there is a great deal of opposition but very little autonomy.",
         ],
       },
       {
         heading: "What mimetic inversion names",
         paragraphs: [
           "Mimetic inversion is the pattern in which the rejection is genuine but the reference point stays. The adversary still sets the agenda, still supplies the vocabulary, still decides what counts as a serious position. The opposition is real; the dependence is real too.",
+          "It is called mimetic, drawing on René Girard's theory of mediated desire, because the resistance mirrors the opponent. It is an inversion because it does so by taking the directly opposite position.",
           "The term is deliberately narrow. It is not a new universal theory of rebellion. It names one specific shape that reactive identity formation can take, and it is meant to be usable rather than total.",
         ],
       },
@@ -48,12 +50,22 @@ export const BLOG_POSTS: BlogPost[] = [
         ],
       },
       {
-        heading: "Three questions for telling opposition from independence",
+        heading: "Everyday examples",
         paragraphs: [
-          "The article sets out three questions for investigating whether a position is genuinely independent or still organised around its adversary.",
-          "The first: does the adversary dominate self-description? If every account of who you are is an account of what you are against, the adversary is still doing the work of defining you.",
-          "The second: can positive commitments be stated independently? A commitment that only makes sense as a reaction has not yet become a position of its own.",
-          "The third: what happens when the adversary loses its importance? This is the sharpest test. If the adversary's decline produces confusion, disorganisation, or an urgent search for a new enemy, that is evidence the orientation was towards the adversary rather than away from it.",
+          "These are illustrative examples of the pattern, not claims that every protest movement, workplace dispute, or personal disagreement follows it.",
+          "Politics and anti-movements: imagine a protest party or activist group whose entire identity rests on removing one leader or defeating one reform. While the opponent holds power, the group seems united and effective. Once the leader leaves or the cause is won, it may fall apart through internal disputes — because it has no independent programme for what it wants, only what it opposes.",
+          "Work and academia: a professional spends years defining themselves as the dissenting voice against a management team, a paradigm, or a bureaucratic system. Even when they gain the freedom to build something new, their contributions and choices still revolve around the old system. If the opponent disappears, an uneasy search for a new enemy may begin, restoring their role as the rebel.",
+          "Personal choices: someone grows up with very strict or conservative parents and makes every major life choice — education, style, values, politics — with one aim: to do the opposite of what their parents would want. It feels like liberation, but the parents still set the course, only in reverse.",
+          "Social media and public debate: algorithms and the attention economy reward conflict. A commentator or account that builds its visibility entirely on attacking one group or opponent may become dependent on that opponent continuing to provoke. Without the opponent, both the material and the engagement disappear.",
+        ],
+      },
+      {
+        heading: "How to use the three questions",
+        paragraphs: [
+          "The point is not to criticise people who resist. You can be entirely right to fight against something and still be caught in a reactive pattern. The three questions offer a practical way to examine whether a position stands on its own.",
+          "Self-description: if you had to explain who you are or what you stand for without mentioning your opponent, would you find yourself with nothing to say? If every account of who you are is an account of what you are against, the opponent is still doing the work of defining you.",
+          "Positive commitments: do you have values and goals that make sense independently of the opponent, or do they only make sense as responses to what the other side does? A commitment that only makes sense as a reaction has not yet become a position of its own.",
+          "The disappearance test: if the opponent vanished tomorrow, would you feel relief and a renewed ability to act — or confusion and an urgent need for a new enemy? The latter is evidence that the position remained organised around the opponent rather than independent of them.",
         ],
       },
       {
